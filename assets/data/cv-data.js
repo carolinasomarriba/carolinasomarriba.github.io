@@ -38,10 +38,10 @@ window.CV = {
       ca: "Una científica social que programa, i una desenvolupadora que llegeix sociologia. Les dades només expliquen el món si s’entenen les persones que hi ha al darrere, i les eines només ajuden si estan fetes per a elles. Per això he après totes dues coses."
     },
     outro: {
-      en: "One profile, three scales, because neither half is complete without the other.",
-      es: "Un perfil, tres escalas, porque ninguna mitad está completa sin la otra.",
-      fr: "Un profil, trois échelles, parce qu’aucune moitié n’est complète sans l’autre.",
-      ca: "Un perfil, tres escales, perquè cap meitat és completa sense l’altra."
+      en: "My path reads at three scales: the world I grew up in, the cities I study, and the tech I work with.",
+      es: "Mi trayectoria se lee a tres escalas: el mundo en el que crecí, las ciudades que estudio y la tecnología con la que trabajo.",
+      fr: "Mon parcours se lit à trois échelles : le monde où j’ai grandi, les villes que j’étudie, et la tech avec laquelle je travaille.",
+      ca: "La meva trajectòria es llegeix a tres escales: el món on vaig créixer, les ciutats que estudio i la tecnologia amb què treballo."
     },
     // CONTACTS — fill in. Leave "" to hide a button. (No phone number, by choice.)
     contacts: {
