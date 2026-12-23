@@ -50,28 +50,25 @@
 .anim-label { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; pointer-events: none; }
 .anim-label span { background: var(--bg); padding: 3px 6px; }
 .anim-label.l1 { color: var(--fg); } .anim-label.l2 { color: var(--accent); } .anim-label.l3 { color: #e9d8a6; }
-.anim-dir { position: absolute; left: 14px; bottom: 12px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); background: var(--bg); padding: 2px 6px; }
 .compass { position: absolute; right: 14px; bottom: 14px; width: 74px; height: 74px; opacity: .9; pointer-events: none; }
 .anim-jump { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
 .anim-jump a { opacity: 0; } .anim-jump a:focus-visible { opacity: 1; outline-offset: -4px; }
 
 .hz { animation-duration: 20s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-box: view-box; }
 .zw { animation-name: zw; } .zc { animation-name: zc; } .zp { animation-name: zp; }
-.l1 { animation-name: lw; } .l2 { animation-name: lc; } .l3 { animation-name: lp; } .di { animation-name: di; } .do { animation-name: do; }
+.l1 { animation-name: lw; } .l2 { animation-name: lc; } .l3 { animation-name: lp; }
 @keyframes zw { 0%,12% { transform: scale(1); opacity: 1 } 22%,80% { transform: scale(9); opacity: 0 } 90%,100% { transform: scale(1); opacity: 1 } }
 @keyframes zc { 0%,12% { transform: scale(.35); opacity: 0 } 22%,36% { transform: scale(1); opacity: 1 } 46%,58% { transform: scale(7); opacity: 0 } 68%,80% { transform: scale(1); opacity: 1 } 90%,100% { transform: scale(.35); opacity: 0 } }
 @keyframes zp { 0%,36% { transform: scale(.3); opacity: 0 } 46%,58% { transform: scale(1); opacity: 1 } 68%,100% { transform: scale(.3); opacity: 0 } }
 @keyframes lw { 0%,14% { opacity: 1 } 18%,86% { opacity: 0 } 90%,100% { opacity: 1 } }
 @keyframes lc { 0%,18% { opacity: 0 } 22%,38% { opacity: 1 } 42%,64% { opacity: 0 } 68%,82% { opacity: 1 } 86%,100% { opacity: 0 } }
 @keyframes lp { 0%,40% { opacity: 0 } 46%,58% { opacity: 1 } 62%,100% { opacity: 0 } }
-@keyframes di { 0%,10% { opacity: 0 } 13%,45% { opacity: 1 } 48%,100% { opacity: 0 } }
-@keyframes do { 0%,56% { opacity: 0 } 59%,89% { opacity: 1 } 92%,100% { opacity: 0 } }
 .dr { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 20s infinite; }
 /* 1 = the whole line, whatever its length (pathLength="1" in home.js) */
 @keyframes dr { 0%,16% { stroke-dashoffset: 1 } 30%,100% { stroke-dashoffset: 0 } }
 .fl { stroke-dasharray: 5 15; animation: fl .9s linear infinite; }
 @keyframes fl { to { stroke-dashoffset: -20 } }
-@media (prefers-reduced-motion: reduce) { .zc, .zp, .l2, .l3, .do { display: none; } .zw, .l1 { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .zc, .zp, .l2, .l3 { display: none; } .zw, .l1 { animation: none !important; } }
 
 @media (max-width: 900px) {
   .home { grid-template-columns: 1fr; }
@@ -80,5 +77,5 @@
 }
 @media (max-width: 560px) {   /* phone: smaller labels and compass, so the drawing stays visible */
   .anim-label { left: 6px; right: 6px; top: 5px; font-size: 9px; } .anim-label span { padding: 1px 4px; }
-  .anim-dir { left: 6px; bottom: 6px; font-size: 9px; padding: 1px 4px; } .compass { width: 40px; height: 40px; right: 6px; bottom: 6px; }
+  .compass { width: 40px; height: 40px; right: 6px; bottom: 6px; }
 }
