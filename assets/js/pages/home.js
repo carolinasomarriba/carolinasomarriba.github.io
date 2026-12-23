@@ -100,9 +100,6 @@
 <div class="anim-label hz l1"><span data-i18n="w1"></span><span>1 : 40 000 000</span></div>
 <div class="anim-label hz l2"><span data-i18n="w2"></span><span>1 : 20 000</span></div>
 <div class="anim-label hz l3"><span data-i18n="w3"></span><span>1 : 0.001</span></div>
-<svg class="compass hz l1" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="#f3e9cf"/><circle cx="40" cy="40" r="24" fill="none" stroke="#f3e9cf" stroke-width=".5" stroke-dasharray="2 2"/><path d="M40 4 45 40 40 76 35 40Z" fill="#f3e9cf"/><path d="M4 40 40 35 76 40 40 45Z" fill="#f3e9cf" opacity=".6"/><path d="M40 4 45 40H40Z" fill="#ff6b4a"/></svg>
-<svg class="compass hz l2" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="31" fill="#e5484d" stroke="#f3e9cf" stroke-width="4"/><path d="M26 54V27L40 45 54 27V54" fill="none" stroke="#f3e9cf" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
-<svg class="compass hz l3" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 58A38 38 0 0 0 68 58" stroke="#f5c542" stroke-width="2" stroke-dasharray="4 4"/><path d="M40 5V12M37 21 21 66M43 21 59 66" stroke="#d8ecff" stroke-width="3.5"/><path d="M29 44Q40 50 51 44" stroke="#4fe3ff" stroke-width="2.5"/><circle cx="40" cy="17" r="5.5" fill="#0e3266" stroke="#4fe3ff" stroke-width="3"/></g></svg>
 <nav class="anim-jump" data-i18n-aria="aJump"><a href="world/" data-i18n="world"></a><a href="city/" data-i18n="city"></a><a href="chip/" data-i18n="chip"></a></nav>`;
     document.getElementById("anim").innerHTML = svg;
   }
