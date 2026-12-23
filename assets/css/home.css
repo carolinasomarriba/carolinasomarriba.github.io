@@ -66,8 +66,9 @@
 @keyframes lp { 0%,40% { opacity: 0 } 46%,58% { opacity: 1 } 62%,100% { opacity: 0 } }
 @keyframes di { 0%,10% { opacity: 0 } 13%,45% { opacity: 1 } 48%,100% { opacity: 0 } }
 @keyframes do { 0%,56% { opacity: 0 } 59%,89% { opacity: 1 } 92%,100% { opacity: 0 } }
-.dr { stroke-dasharray: 400; stroke-dashoffset: 400; animation: dr 20s infinite; }
-@keyframes dr { 0%,16% { stroke-dashoffset: 400 } 30%,100% { stroke-dashoffset: 0 } }
+.dr { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dr 20s infinite; }
+/* 1 = the whole line, whatever its length (pathLength="1" in home.js) */
+@keyframes dr { 0%,16% { stroke-dashoffset: 1 } 30%,100% { stroke-dashoffset: 0 } }
 .fl { stroke-dasharray: 5 15; animation: fl .9s linear infinite; }
 @keyframes fl { to { stroke-dashoffset: -20 } }
 @media (prefers-reduced-motion: reduce) { .zc, .zp, .l2, .l3, .do { display: none; } .zw, .l1 { animation: none !important; } }
@@ -76,4 +77,8 @@
   .home { grid-template-columns: 1fr; }
   .home-id { --photo: clamp(84px, 24vw, 140px); }
   .howto a { grid-template-columns: 22px 1fr; } .howto code { display: none; }
+}
+@media (max-width: 560px) {   /* phone: smaller labels and compass, so the drawing stays visible */
+  .anim-label { left: 6px; right: 6px; top: 5px; font-size: 9px; } .anim-label span { padding: 1px 4px; }
+  .anim-dir { left: 6px; bottom: 6px; font-size: 9px; padding: 1px 4px; } .compass { width: 40px; height: 40px; right: 6px; bottom: 6px; }
 }
