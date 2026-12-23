@@ -50,7 +50,7 @@ window.Timeline = (function () {
   function makeDrawing(width) {
     const horizontal = width >= 640;
     const svg = document.createElementNS(NS, "svg");
-    svg.classList.add("tl-svg");
+    svg.classList.add("tl-svg"); if (!horizontal) svg.classList.add("is-phone");
     const d = { svg, h: horizontal, boxes: [], obst: [], W: width };
     const css = getComputedStyle(host);
     d.font = css.fontFamily;
@@ -216,7 +216,7 @@ window.Timeline = (function () {
       const [x, y] = d.P((a + b) / 2, o);
       if (!d.h) {                                              // phone: full name, one word per line
         const size = SIZE.phoneCitySize, words = CVData.cityName(c).split(" ");
-        words.forEach((w, k) => text(d, d.base - 44, y + size * 0.35 + (k - (words.length - 1) / 2) * size, w, size, "tl-city-label is-side", "end", 600, c.id));
+        words.forEach((w, k) => text(d, d.base - 44, y + size * 0.35 + (k - (words.length - 1) / 2) * size, w, size, "tl-city-label is-side " + (i % 2 ? "is-odd" : "is-even"), "end", 600, c.id));
         return;
       }
       const txt = [CVData.cityName(c), c.code].find(s => textW(d, s, SIZE.yearSize, 600) <= d.px(a, b) - 4);

@@ -102,6 +102,11 @@ body.tl-open { padding-bottom: var(--tl-h, 0px); }
 .tl-city.is-even { opacity: .32; } .tl-city.is-odd { opacity: .18; }
 .tl-city.is-on { opacity: .75; }
 .tl-city-label { fill: var(--tl-fg); font-family: var(--f-mono); }
+/* phone: two clearly different tones, the same for a city's block and for its name */
+.tl-svg.is-phone .is-even { --tone: color-mix(in srgb, var(--tl-fg) 95%, var(--tl-bg)); }
+.tl-svg.is-phone .is-odd  { --tone: color-mix(in srgb, var(--tl-fg) 64%, var(--tl-bg)); }
+.tl-svg.is-phone .tl-city, .tl-svg.is-phone .tl-city-label { fill: var(--tone); }
+.tl-svg.is-phone .tl-city:not(.is-dim) { opacity: 1; }
 .tl-hit { stroke: transparent; stroke-width: 16; fill: none; }
 .tl-arc { fill: none; stroke-width: 3; }
 .tl-arc.tl-study { stroke: var(--tl-study); }
