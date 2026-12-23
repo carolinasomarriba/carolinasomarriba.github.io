@@ -31,7 +31,7 @@ assets/
     base.css            shared look (top bar, timeline drawer, transitions)
     home.css world.css city.css chip.css   each page's colours (variables at the top)
   vendor/               d3-geo, d3-array, topojson-client (ISC licences), world map data
-  img/                  flags, and photo.jpg (home page)
+  img/                  flags, and photo.jpg (home page and PDF CV)
 ```
 
 Load order in every page (keep it): data → core (i18n, dates, selection, cv) → timeline → shell → page script.
