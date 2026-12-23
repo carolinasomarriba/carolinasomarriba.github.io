@@ -32,10 +32,10 @@ window.CV = {
     initials: ["CS", "PD"],                                   // logo top-left (2nd part in accent colour)
     kicker: { en: "Social scientist × developer", es: "Científica social × desarrolladora", fr: "Chercheuse en sciences sociales × développeuse", ca: "Científica social × desenvolupadora" },
     intro: {
-      en: "A social scientist who codes, and a developer who reads sociology. Data explains the world only if you understand the people behind it, and tools only help if they’re built for them. So I learned both.",
-      es: "Una científica social que programa, y una desarrolladora que lee sociología. Los datos solo explican el mundo si entiendes a las personas que hay detrás, y las herramientas solo ayudan si están hechas para ellas. Por eso he aprendido ambas cosas.",
-      fr: "Une chercheuse en sciences sociales qui code, et une développeuse qui lit de la sociologie. Les données n’expliquent le monde que si l’on comprend les gens derrière, et les outils n’aident que s’ils sont faits pour eux. Alors j’ai appris les deux.",
-      ca: "Una científica social que programa, i una desenvolupadora que llegeix sociologia. Les dades només expliquen el món si s’entenen les persones que hi ha al darrere, i les eines només ajuden si estan fetes per a elles. Per això he après totes dues coses."
+      en: "Data explains the world only if you understand the people behind it, and tools only help if they’re built for them. So I specialised in both social sciences and tech.",
+      es: "Los datos solo explican el mundo si entiendes a las personas que hay detrás, y las herramientas solo ayudan si están hechas para ellas. Por eso me he especializado en ciencias sociales y en tecnología.",
+      fr: "Les données n’expliquent le monde que si l’on comprend les gens derrière, et les outils n’aident que s’ils sont faits pour eux. Alors je me suis spécialisée en sciences sociales et en tech.",
+      ca: "Les dades només expliquen el món si s’entenen les persones que hi ha al darrere, i les eines només ajuden si estan fetes per a elles. Per això m’he especialitzat en ciències socials i en tecnologia."
     },
     outro: {
       en: "My path reads at three scales: the world I grew up in, the cities I study, and the tech I work with.",
