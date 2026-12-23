@@ -75,6 +75,9 @@ git commit -m "what changed"
 git push
 ```
 
+After changing a `.css` or `.js` file, also raise the version number `?v=1` in the four `index.html` (`?v=2`, …; one
+search-and-replace): phones and browsers then take the new files at once instead of the ones they kept.
+
 All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub to serve the files as they are.
 
 ## 4. Notes
@@ -83,4 +86,4 @@ All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub 
 - Page transitions (zoom in / zoom out) use the browser's View Transitions; browsers without
   them get a simpler version (`shell.js`). Going back to the home page has no effect, on purpose. With "reduce motion" on, every animation becomes a short fade or stops.
 - Keyboard: every clickable item is reachable with Tab and activates with Enter; Esc clears the selection.
-- Still to provide: the PDF and the real photo.
+- Still to provide: the real photo.
