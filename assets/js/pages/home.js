@@ -46,7 +46,7 @@
     const blue = "M245 240H40M395 240H600M320 165V50M320 315V430";
     const gold = "M245 200H180V110H80M395 200H460V110H560M245 280H180V370H80M395 280H460V370H560" +
                  "M280 165V110H235M360 165V110H405M280 315V370H235M360 315V370H405";
-    const ends = (list, c) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#0e3266" stroke="${c}" stroke-width="3"/>`).join("");
+    const ends = (list, c) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#0c4a52" stroke="${c}" stroke-width="3"/>`).join("");
     let legs = "";
     for (let i = 0; i < 9; i++) { const a = -60 + i * 15; legs += `M${320 + a} 156v9M${320 + a} 315v9M236 ${240 + a}h9M395 ${240 + a}h9`; }
     return `<g fill="none">
@@ -54,7 +54,7 @@
       <path d="${blue}" stroke="${BLUE}" stroke-width="12" opacity=".2"/><path d="${blue}" stroke="${BLUE}" stroke-width="4"/><path class="fl" d="${blue}" stroke="#fff" stroke-width="2.5"/>
       ${ends([[80, 110], [560, 110], [80, 370], [560, 370], [235, 110], [405, 110], [235, 370], [405, 370]], GOLD)}${ends([[40, 240], [600, 240], [320, 50], [320, 430]], BLUE)}
       <path d="${legs}" stroke="${GOLD}" stroke-width="4"/>
-      <rect x="245" y="165" width="150" height="150" rx="9" fill="#0b2a57" stroke="#fff" stroke-width="4"/>
+      <rect x="245" y="165" width="150" height="150" rx="9" fill="#0a3c43" stroke="#fff" stroke-width="4"/>
       <rect x="260" y="180" width="120" height="120" rx="3" stroke="${BLUE}" stroke-width="2"/>
     </g><text x="320" y="247" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20">CSPD-01</text>`;
   }
@@ -92,7 +92,7 @@
     </g>
   </g>
   <g class="hz zp" style="transform-origin:320px 240px">
-    <rect x="-${2 * W}" y="-${2 * H}" width="${5 * W}" height="${5 * H}" fill="#0e3266"/>
+    <rect x="-${2 * W}" y="-${2 * H}" width="${5 * W}" height="${5 * H}" fill="#0c4a52"/>
     ${chip()}
   </g>
 </svg>
