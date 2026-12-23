@@ -50,7 +50,13 @@ window.CV = {
       email:    "cbsomarriba@gmail.com"
     },
     photo: "",             // square picture next to the name on the home page: put it in assets/img/ and write its path here. "" = empty square.
-    pdf: ""                // put your PDF in assets/ (e.g. assets/cv.pdf) and write that path here. "" hides the button.
+    // PDF CV, one per language ("" hides the button). Made from the folder cv-pdf (python build.py copies them here).
+    pdf: {
+      en: "assets/cv/CV-Carolina-Somarriba-EN.pdf",
+      es: "assets/cv/CV-Carolina-Somarriba-ES.pdf",
+      fr: "assets/cv/CV-Carolina-Somarriba-FR.pdf",
+      ca: "assets/cv/CV-Carolina-Somarriba-CA.pdf"
+    }
   },
 
   /* ---------------------------------------------------------------- TIMELINE SETTINGS */

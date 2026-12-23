@@ -35,7 +35,7 @@
     box.hidden = !items.length;
 
     const pdf = document.getElementById("pdf");
-    if (P.pdf) pdf.href = P.pdf; else pdf.hidden = true;
+    if (P.pdf) pdf.href = I18N.t(P.pdf); else pdf.hidden = true;   // the PDF in the page's language
   }
 
   /* ---------------------------------------------------------------- 2 · animation */

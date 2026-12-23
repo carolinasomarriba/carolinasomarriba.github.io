@@ -59,7 +59,7 @@ Load order in every page (keep it): data → core (i18n, dates, selection, cv) �
 | hide something from the timeline | `cv.js` → `studies()` / `jobs()` / `cities()` (e.g. add a `.filter(...)`) |
 | change the timeline geometry | `timeline.js` → `SIZE` at the top |
 | change colours | the variables at the top of the page's css file |
-| contacts, PDF | `cv-data.js` → `person.contacts`, `person.pdf` (empty = button hidden) |
+| contacts, PDF | `cv-data.js` → `person.contacts`, `person.pdf` (one PDF per language, in `assets/cv/`; empty = button hidden) |
 
 A missing station or component position never breaks the page: it is placed automatically and a
 message appears in the browser console (F12).
