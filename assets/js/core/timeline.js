@@ -139,9 +139,9 @@ window.Timeline = (function () {
     const step = (d.h ? N + Y + 4 : N + Y + 3) + D;
     // each candidate = [other side?, distance pushed away, sideways nudge]; the nudge comes first: it costs no height
     const nudges = center ? [0, 8, -8, 16, -16, 24, -24] : [0];
-    // place (arcs layout): own list of sideways nudges, then a row above everything, joined by a thin line
+    // place (arcs layout): own list of sideways nudges, then a row above everything (or a second row if that one is full), joined by a thin line
     const cands = d.h && place
-      ? place.nudges.map(n => [false, 0, n]).concat(place.nudges.map(n => [false, place.top - o, n]))
+      ? place.nudges.map(n => [false, 0, n]).concat(...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
       : d.h
       ? nudges.map(n => [false, 0, n]).concat([1, 2, 3].map(k => [false, k * step]), [0, 1, 2].map(k => [true, k * step]))
       : [0, 1, -1, 2, -2, 3].map(k => [false, k * step]);
