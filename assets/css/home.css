@@ -88,5 +88,7 @@
   .contacts a { max-width: 100%; } .contacts a > span { min-width: 0; overflow-wrap: anywhere; }
 }
 @media (max-width: 460px) {   /* phone: the name shrinks so that the photo square still fits */
-  .home-name { font-size: 9.8vw; white-space: nowrap; } .home-id { gap: 14px; }
+  .home-name { font-size: 9vw; white-space: nowrap; }
+  /* the photo has its own column, so the name can never push it out of the screen; 6px = its outer frame */
+  .home-id { --photo: clamp(72px, 22vw, 100px); display: grid; grid-template-columns: minmax(0, 1fr) var(--photo); gap: 12px; padding-right: 6px; }
 }
