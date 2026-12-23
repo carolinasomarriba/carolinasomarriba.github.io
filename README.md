@@ -83,4 +83,4 @@ All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub 
 - Page transitions (zoom in / zoom out) use the browser's View Transitions; browsers without
   them get a simpler version (`shell.js`). Going back to the home page has no effect, on purpose. With "reduce motion" on, every animation becomes a short fade or stops.
 - Keyboard: every clickable item is reachable with Tab and activates with Enter; Esc clears the selection.
-- Still to provide: GitHub / LinkedIn / e-mail links and the PDF.
+- Still to provide: the PDF and the real photo.

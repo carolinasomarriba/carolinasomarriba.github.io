@@ -45,9 +45,9 @@ window.CV = {
     },
     // CONTACTS — fill in. Leave "" to hide a button. (No phone number, by choice.)
     contacts: {
-      github:   "",   // e.g. "https://github.com/your-username"
-      linkedin: "",   // e.g. "https://www.linkedin.com/in/your-profile"
-      email:    ""    // e.g. "you@example.com"
+      github:   "https://github.com/casomarr",
+      linkedin: "https://www.linkedin.com/in/carolina-somarriba-pérez-desoy",
+      email:    "cbsomarriba@gmail.com"
     },
     photo: "assets/img/me.png",   // square picture next to the name on the home page; put yours in assets/img/. "" hides it.
     pdf: ""                // put your PDF in assets/ (e.g. assets/cv.pdf) and write that path here. "" hides the button.
