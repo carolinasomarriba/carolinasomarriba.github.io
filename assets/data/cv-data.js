@@ -213,7 +213,7 @@ window.CV = {
     { id: "es", name: { en: "Spanish", es: "Español", fr: "Espagnol", ca: "Espanyol" },    level: { en: "Native", es: "Nativo", fr: "Natif", ca: "Nadiu" }, color: "#ffc933" },
     { id: "ca", name: { en: "Catalan", es: "Catalán", fr: "Catalan", ca: "Català" },     level: { en: "Native", es: "Nativo", fr: "Natif", ca: "Nadiu" }, color: "#b5123f" },
     { id: "en", name: { en: "English", es: "Inglés", fr: "Anglais", ca: "Anglès" },      level: "C1",    color: "#ff7657", light: "#ffa891" },
-    { id: "pt", name: { en: "Portuguese", es: "Portugués", fr: "Portugais", ca: "Portuguès" }, level: "B1",  color: "#1fa593" },
+    { id: "pt", name: { en: "Portuguese", es: "Portugués", fr: "Portugais", ca: "Portuguès" }, level: "B2",  color: "#1fa593" },
     { id: "ja", name: { en: "Japanese", es: "Japonés", fr: "Japonais", ca: "Japonès" },   level: "A2/B1", color: "#fff4e6" }
   ],
   // countryId = ISO numeric code used by the world map (see assets/data/countries.js)
