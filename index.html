@@ -1,31 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
+<!-- =============================================================================
+     HOME — Sea chart style. URL: /
+     Texts come from assets/data/cv-data.js (person) and assets/js/core/i18n.js (buttons).
+     Page script: assets/js/pages/home.js · page colours: assets/css/home.css
+     ============================================================================= -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Carolina Somarriba | Portfolio</title>
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #000000;
-    }
-    iframe {
-      width: 100%;
-      height: calc(100% + 50px);
-      border: none;
-      display: block;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carolina Somarriba Pérez-Desoy — CV</title>
+<meta name="description" content="Interactive CV: a social scientist who codes, and a developer who reads sociology.">
+<!-- Zoom between pages: draw nothing before the whole page is built, otherwise the browser drops the zoom -->
+<link rel="expect" href="#page-ready" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
 </head>
-<body>
-  <iframe 
-    src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FkmL8Dm9TfAU4DNlIrZxYaN%2FCV---Resume-template--Community-%3Fnode-id%3D2376-4112%26p%3Df%26scaling%3Dcontain%26content-scaling%3Dfixed%26hide-ui%3D1%26page-id%3D2131%253A2%26starting-point-node-id%3D2313%253A7758" 
-    allow="autoplay; fullscreen; accelerometer; gyroscope"
-    allowfullscreen>
-  </iframe>
+<body data-page="home" data-root="./" class="page-home">
+
+<main class="page home">
+  <!-- LEFT: who I am -->
+  <section class="home-text">
+    <p class="kicker" id="kicker"></p>
+    <div class="home-id">
+      <h1 class="home-name" id="name"></h1>
+      <img class="home-photo" id="photo" alt="" hidden><!-- CV.person.photo -->
+    </div>
+    <p class="home-intro" id="intro"></p>
+
+    <h2 class="home-h2" data-i18n="howToRead"></h2>
+    <ol class="howto">
+      <li><a href="world/"><span class="howto-icon is-circle" aria-hidden="true"></span><code>1 : 40 000 000</code><span><b data-i18n="world"></b> — <span data-i18n="readWorld"></span></span></a></li>
+      <li><a href="city/"><span class="howto-icon is-grid" aria-hidden="true"></span><code>1 : 20 000</code><span><b data-i18n="city"></b> — <span data-i18n="readCity"></span></span></a></li>
+      <li><a href="chip/"><span class="howto-icon is-chip" aria-hidden="true"></span><code>1 : 0.001</code><span><b data-i18n="chip"></b> — <span data-i18n="readChip"></span></span></a></li>
+    </ol>
+    <p class="home-outro" id="outro"></p>
+
+    <div class="contacts" id="contacts"><!-- filled from CV.person.contacts --></div>
+    <div class="ctas">
+      <a class="btn" id="pdf" download data-i18n="pdf"></a>
+    </div>
+  </section>
+
+  <!-- RIGHT: 20 s looping zoom animation (drawn by home.js) -->
+  <figure class="home-anim">
+    <div class="anim-box" id="anim"></div>
+  </figure>
+</main>
+
+<!-- data → core → timeline → shell → page (order matters) -->
+<script src="assets/vendor/d3-array.min.js"></script>
+<script src="assets/vendor/d3-geo.min.js"></script>
+<script src="assets/vendor/topojson-client.min.js"></script>
+<script src="assets/vendor/world-topology.js"></script>
+<script src="assets/data/cv-data.js"></script>
+<script src="assets/js/core/i18n.js"></script>
+<script src="assets/js/core/dates.js"></script>
+<script src="assets/js/core/selection.js"></script>
+<script src="assets/js/core/cv.js"></script>
+<script src="assets/js/core/timeline.js"></script>
+<script src="assets/js/core/shell.js"></script>
+<script src="assets/js/pages/home.js"></script>
+<div id="page-ready" hidden></div><!-- keep it last, see the top of the file -->
 </body>
 </html>

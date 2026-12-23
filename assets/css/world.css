@@ -1,0 +1,94 @@
+/* =============================================================================
+   world.css — INTERNATIONAL PAGE · airport signage, yellow + black
+   ============================================================================= */
+.page-world {
+  --yellow: #ffd400; --black: #0e0e0e; --ink: #111;
+  --bg: var(--yellow); --fg: var(--ink); --muted: #4a4100; --line: var(--ink); --accent: var(--ink);
+  --logo-accent: var(--yellow); --bar-bg: var(--black); --bar-fg: var(--yellow); --bar-line: var(--black); --bar-on-bg: var(--yellow); --bar-on-fg: var(--black);
+  --tl-bg: var(--black); --tl-fg: var(--yellow); --tl-muted: #b8a24a; --tl-line: #333;
+  --tl-study: var(--yellow); --tl-job: #ffffff; --tl-soc: var(--yellow); --tl-tech: #ffffff; --tl-city: var(--yellow);
+  --f-head: "JetBrains Mono", monospace; --f-body: "Inter Tight", system-ui, sans-serif; --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+.page-world .topbar .zoomscale a { border-color: transparent; }
+.page-world .tl-toggle .tl-status { color: #fff; }
+
+.world { display: grid; grid-template-columns: minmax(0, 1fr) 360px; min-height: calc(100vh - 64px - 56px); }
+.world-main { padding: 22px clamp(16px, 3vw, 40px) 30px; }
+.world-side { background: var(--black); color: var(--yellow); padding: 22px 22px 30px; }
+
+/* ---- split-flap title: one tile per character */
+.flap { display: flex; flex-wrap: wrap; gap: 3px; margin: 0 0 18px; font-family: var(--f-mono); font-size: clamp(16px, 2vw, 24px); font-weight: 700; }
+.flap .tile { position: relative; min-width: 1.05em; padding: 2px 3px; background: var(--ink); color: var(--yellow); text-align: center; line-height: 1.25; }
+.flap .tile::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255,212,0,.35); }
+.flap .gap { width: .5em; }
+
+/* ---- layer switches */
+.layers-h { font-family: var(--f-mono); font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 6px; }
+.layers { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.layer { display: flex; align-items: center; gap: 8px; padding: 9px 15px; border: 2px solid var(--ink); font-family: var(--f-mono); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.layer:hover { box-shadow: 0 3px 0 var(--ink); transform: translateY(-1px); }
+.layer .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+.layer[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+.layer[aria-pressed="true"] .dot { background: var(--yellow); border-color: var(--yellow); }
+
+/* ---- the black screen with the map (square corners, like an airport screen) */
+.screen { position: relative; background: var(--black); border: 4px solid var(--ink); outline: 1px solid #2a2a2a; outline-offset: -8px; }
+.map { width: 100%; height: auto; display: block; }
+.map .land { fill: #262626; stroke: #3a3a3a; stroke-width: .5; }
+.map .graticule { fill: none; stroke: #1c1c1c; stroke-width: .6; }
+.map .route { fill: none; stroke: var(--yellow); stroke-width: 1.4; stroke-dasharray: 4 5; opacity: .85; }
+.map .city { cursor: pointer; }
+.map .city circle { fill: var(--yellow); stroke: var(--black); stroke-width: 1.5; }
+.map .city text { fill: var(--yellow); font-family: var(--f-mono); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--black); stroke-width: 3px; }
+.map .city.is-on circle { fill: #fff; r: 7; } .map .city.is-on text { fill: #fff; }
+.map .city.is-dim { opacity: .35; }
+.map .eu-frame { fill: rgba(255,212,0,.04); stroke: var(--yellow); stroke-width: 2; cursor: pointer; }
+.map .eu-frame:hover, .map .eu-frame:focus-visible { fill: rgba(255,212,0,.14); outline: none; }
+.map .eu-label { fill: var(--yellow); font-family: var(--f-mono); font-size: 11px; letter-spacing: .3em; pointer-events: none; }
+.map .plane { fill: var(--yellow); }
+.map .boat { fill: #fff; }
+
+.europe { position: absolute; top: 6%; left: 50%; transform: translateX(-50%); width: min(420px, 70%); background: var(--black); border: 4px solid var(--yellow); box-shadow: 0 0 0 6px var(--black); }
+.europe-head { display: flex; justify-content: space-between; align-items: center; background: var(--yellow); color: var(--ink); padding: 8px 10px 8px 14px; font-family: var(--f-mono); letter-spacing: .4em; text-transform: uppercase; font-size: 13px; }
+.europe-close { width: 32px; height: 32px; border: 1px solid var(--ink); font-size: 18px; letter-spacing: 0; }
+/* same colours as the big map (black sea, grey countries); its yellow frame sets it apart */
+.europe .map .andorra { stroke: var(--ink); stroke-width: .6; stroke-linejoin: round; }
+.europe .map .city text { font-size: 11px; }
+
+.map-help { font-family: var(--f-mono); font-size: 12px; line-height: 1.5; margin: 12px 0 0; max-width: 980px; }
+
+/* ---- right column: board + legends */
+.side-h { font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 10px; }
+.side-h:not(:first-child) { margin-top: 24px; }
+.board { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: 12px; }
+.board tr { --row: var(--yellow); background: var(--row); color: var(--ink); cursor: pointer; }
+.board tr + tr td { border-top: 1px solid rgba(0,0,0,.12); }
+.board td { padding: 5px 8px; white-space: nowrap; }
+.board td:nth-child(2) { font-weight: 700; text-transform: uppercase; }
+.board td:last-child { text-align: right; }
+.board td:last-child .fl { opacity: .75; }
+.board tr.is-now { --row: var(--ink); color: var(--yellow); outline: 1px solid var(--yellow); outline-offset: -1px; }
+.board tr.is-on { --row: #fff; color: var(--ink); }
+.board tr.is-dim { opacity: .45; }
+.board tr:focus-visible { outline: 2px solid #fff; }
+/* one letter of the board. While it flips (flipTo in world.js): ::before = top half of the previous
+   letter, folding down · ::after = its bottom half, covered from the middle by the new letter */
+.board .fl { position: relative; display: inline-block; white-space: pre; }
+.board .fl::before, .board .fl::after { content: attr(data-old); position: absolute; inset: 0; background: var(--row); opacity: 0; pointer-events: none; }
+.board .fl::before { clip-path: inset(0 0 50% 0); transform-origin: 50% 50%; box-shadow: inset 0 -1px 0 rgba(0,0,0,.35); }
+.board .fl::after { clip-path: inset(50% 0 0 0); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.legend li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.legend li small { margin-left: auto; font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; }
+.legend .sw { width: 16px; height: 16px; flex: none; border: 1px solid rgba(255,255,255,.3); }
+/* "French (not official)"…: smaller, and set apart from my own languages above */
+.legend .legend-key { font-family: var(--f-mono); font-size: 11px; }
+.legend .legend-key .sw { width: 12px; height: 12px; margin: 0 2px; }
+.legend li:not(.legend-key) + .legend-key { margin-top: 12px; }
+.legend-flags { grid-template-columns: 1fr 1fr; }
+.legend-flags img { width: 24px; height: 16px; object-fit: cover; }
+
+@media (max-width: 980px) {
+  .world { grid-template-columns: 1fr; }
+  .europe { width: 86%; }
+}

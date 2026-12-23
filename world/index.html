@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- =============================================================================
+     INTERNATIONAL — airport signage, yellow + black. URL: /world/
+     Content: CV.cities, CV.languages, CV.nationalities, CV.worldTitle (cv-data.js)
+              + which languages each country speaks: assets/data/countries.js
+     Script: assets/js/pages/world.js · colours: assets/css/world.css
+     ============================================================================= -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International — Carolina Somarriba Pérez-Desoy</title>
+<!-- Zoom between pages: draw nothing before the whole page is built, otherwise the browser drops the zoom -->
+<link rel="expect" href="#page-ready" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/world.css">
+</head>
+<body data-page="world" data-root="../" class="page-world">
+
+<main class="world">
+  <!-- LEFT (yellow): title, layer switches, map screen -->
+  <section class="world-main">
+    <p class="kicker" data-i18n="intlKicker"></p>
+    <h1 class="flap" id="flap" aria-label=""></h1>
+
+    <p class="layers-h" id="layersTitle" data-i18n="filters"></p>
+    <div class="layers" role="group" aria-labelledby="layersTitle">
+      <button type="button" class="layer" data-layer="nat"    aria-pressed="false"><span class="dot"></span><span data-i18n="layNat"></span></button>
+      <button type="button" class="layer" data-layer="lang"   aria-pressed="true"><span class="dot"></span><span data-i18n="layLang"></span></button>
+      <button type="button" class="layer" data-layer="cities" aria-pressed="true"><span class="dot"></span><span data-i18n="layCities"></span></button>
+    </div>
+
+    <div class="screen" id="screen">
+      <svg id="map" class="map" viewBox="0 0 1000 520" role="img" data-i18n-aria="aWorldMap"></svg>
+      <!-- Europe zoom, opened by the frame on the map -->
+      <div class="europe" id="europe" hidden>
+        <div class="europe-head"><span data-i18n="europe"></span><button type="button" class="europe-close" id="europeClose" data-i18n-aria="close">×</button></div>
+        <svg id="mapEU" class="map" viewBox="0 0 400 380" role="img" data-i18n-aria="europe"></svg>
+      </div>
+    </div>
+    <p class="map-help" data-i18n="mapHelp"></p>
+  </section>
+
+  <!-- RIGHT (black): airport board + legends -->
+  <aside class="world-side">
+    <h2 class="side-h" data-i18n="citiesLived"></h2>
+    <table class="board" id="board"><tbody></tbody></table>
+
+    <h2 class="side-h" data-i18n="languages"></h2>
+    <ul class="legend" id="langLegend"></ul>
+
+    <h2 class="side-h" data-i18n="nationalities"></h2>
+    <ul class="legend legend-flags" id="natLegend"></ul>
+  </aside>
+</main>
+
+<script src="../assets/vendor/d3-array.min.js"></script>
+<script src="../assets/vendor/d3-geo.min.js"></script>
+<script src="../assets/vendor/topojson-client.min.js"></script>
+<script src="../assets/vendor/world-topology.js"></script>
+<script src="../assets/data/cv-data.js"></script>
+<script src="../assets/data/countries.js"></script>
+<script src="../assets/js/core/i18n.js"></script>
+<script src="../assets/js/core/dates.js"></script>
+<script src="../assets/js/core/selection.js"></script>
+<script src="../assets/js/core/cv.js"></script>
+<script src="../assets/js/core/timeline.js"></script>
+<script src="../assets/js/core/shell.js"></script>
+<script src="../assets/js/pages/world.js"></script>
+<div id="page-ready" hidden></div><!-- keep it last, see the top of the file -->
+</body>
+</html>

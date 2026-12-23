@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- =============================================================================
+     SOCIAL SCIENCES — paper metro map. URL: /city/
+     Lines: CV.metroLines (cv-data.js) · stations = each experience's socialSkills
+     Station positions: assets/data/layout.js
+     Script: assets/js/pages/city.js · colours: assets/css/city.css
+     ============================================================================= -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social sciences — Carolina Somarriba Pérez-Desoy</title>
+<!-- Zoom between pages: draw nothing before the whole page is built, otherwise the browser drops the zoom -->
+<link rel="expect" href="#page-ready" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/city.css">
+</head>
+<body data-page="city" data-root="../" class="page-city">
+
+<main class="city">
+  <!-- LEFT: title + ticket of the selected line -->
+  <section class="city-side">
+    <p class="kicker"><span data-i18n="cityKicker"></span><span id="kickerSel"></span></p>
+    <h1 class="city-title" data-i18n="cityTitle"></h1>
+    <article class="ticket" id="ticket" aria-live="polite"><!-- built by city.js --></article>
+    <p class="city-hint" data-i18n="pickLine"></p>
+  </section>
+
+  <!-- RIGHT: the map + legend -->
+  <section class="city-map">
+    <svg id="metro" class="metro" viewBox="0 0 880 560" role="img" data-i18n-aria="aMetro"></svg>
+    <ul class="metro-legend" id="legend"><!-- built by city.js --></ul>
+  </section>
+</main>
+
+<script src="../assets/data/cv-data.js"></script>
+<script src="../assets/data/layout.js"></script>
+<script src="../assets/js/core/i18n.js"></script>
+<script src="../assets/js/core/dates.js"></script>
+<script src="../assets/js/core/selection.js"></script>
+<script src="../assets/js/core/cv.js"></script>
+<script src="../assets/js/core/timeline.js"></script>
+<script src="../assets/js/core/shell.js"></script>
+<script src="../assets/js/pages/city.js"></script>
+<div id="page-ready" hidden></div><!-- keep it last, see the top of the file -->
+</body>
+</html>

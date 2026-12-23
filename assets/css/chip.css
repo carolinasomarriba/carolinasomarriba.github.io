@@ -1,0 +1,97 @@
+/* =============================================================================
+   chip.css — TECH PAGE · glowing blueprint
+   ============================================================================= */
+.page-chip {
+  --bg: #0e3266; --fg: #d8ecff; --muted: #9dbbe3; --line: #3d6aa8; --accent: #4fe3ff; --gold: #f5c542; --hot: #fffbe0;
+  --bar-line: #2c5590; --bar-on-bg: #4fe3ff; --bar-on-fg: #0e3266;
+  --tl-bg: #0b2a57; --tl-fg: #d8ecff; --tl-muted: #9dbbe3; --tl-line: #2c5590;
+  --tl-study: #4fe3ff; --tl-job: #f5c542; --tl-soc: #4fe3ff; --tl-tech: #f5c542; --tl-city: #9dbbe3;
+  --f-head: "JetBrains Mono", monospace; --f-body: "JetBrains Mono", Consolas, monospace; --f-mono: "JetBrains Mono", Consolas, monospace;
+  font-size: 15px;
+  /* blueprint grid over the WHOLE page + cyan halo */
+  background-color: var(--bg);
+  background-image:
+    /* the light spot: centred on the CPU by chip.js (--glow-x / --glow-y); size: --glow-w / --glow-h */
+    radial-gradient(ellipse var(--glow-w, 620px) var(--glow-h, 440px) at var(--glow-x, 42%) var(--glow-y, 52%), rgba(79,227,255,.16), transparent 70%),
+    linear-gradient(rgba(157,187,227,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(157,187,227,.16) 1px, transparent 1px),
+    linear-gradient(rgba(157,187,227,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(157,187,227,.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-attachment: scroll, fixed, fixed, fixed, fixed;   /* the spot scrolls with the board */
+}
+.page-chip .topbar { background: rgba(14,50,102,.85); backdrop-filter: blur(4px); }
+.page-chip .tl-toggle { background: var(--accent); color: var(--bg); border: 0; }
+.page-chip .tl-toggle .tl-status { color: var(--bg); }
+
+.chip { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; padding: 22px clamp(16px, 3vw, 40px) 90px; max-width: 1500px; margin: 0 auto; }
+.chip-title { font-size: clamp(26px, 3vw, 34px); font-weight: 700; color: #fff; margin: 0 0 6px; }
+.board { width: 100%; height: auto; overflow: visible; max-height: max(420px, calc(100vh - 235px)); }
+
+/* ---- board drawing */
+.board .bus { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .85; filter: url(#glow); }
+.board .flow { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 3 14; animation: flow 1.1s linear infinite; opacity: .9; }
+.board .trace { fill: none; stroke: var(--gold); stroke-width: 1.3; opacity: .75; }
+.board .trace-flow { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-dasharray: 2 10; animation: flow 1.6s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -17; } }
+.board .cpu rect.body { fill: #0b2a57; stroke: #fff; stroke-width: 3; filter: url(#glow); }
+.board .cpu rect.die { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.board .cpu .leg { stroke: var(--gold); stroke-width: 3; }
+.board .cpu text { fill: #fff; font-weight: 700; font-size: 15px; text-anchor: middle; }
+.board .cpu text.sub { fill: var(--accent); font-size: 8px; letter-spacing: .1em; font-weight: 400; }
+.board .part { cursor: pointer; }
+.board .part rect.body { fill: #0b2a57; stroke: var(--accent); stroke-width: 2; rx: 6; }
+/* drawings inside the components (SYMBOLS in chip.js) */
+.board .part .sym, .board .part .ring { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.board .part .sym-gold, .board .part .ring-gold { fill: none; stroke: var(--gold); stroke-width: 1.6; }
+.board .part .plate { fill: none; stroke: var(--gold); stroke-width: 2.2; }
+.board .part .die { fill: #081f43; stroke: var(--accent); stroke-width: 1.2; }
+.board .part .dot { fill: #a9f4ff; }
+.board .part .leg { fill: var(--gold); }
+.board .part text { fill: var(--fg); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.board .pin { cursor: pointer; }
+.board .pin rect { fill: #0b2a57; stroke: var(--gold); stroke-width: 1.5; rx: 4; }
+.board .pin text { fill: var(--gold); font-size: 11px; text-anchor: middle; }
+.board .pin.is-shared rect { stroke-width: 2.2; }
+/* selected = yellow-white glow; others stay visible */
+.board .is-dim { opacity: .38; }
+.board .part.is-on rect.body { stroke: var(--hot); stroke-width: 3; filter: url(#hot); }
+.board .pin.is-on rect { stroke: var(--hot); filter: url(#hot); } .board .pin.is-on text { fill: var(--hot); }
+.board .bus.is-on, .board .trace.is-on { stroke: var(--hot); opacity: 1; filter: url(#hot); }
+
+/* ---- datasheet: frosted glass card */
+.sheet { align-self: start; position: sticky; top: 84px; margin-top: 70px; max-height: calc(100vh - 160px); overflow: auto; background: rgba(20,60,120,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(79,227,255,.55); border-radius: 12px; box-shadow: 0 0 30px rgba(79,227,255,.15); color: var(--fg); }
+.sheet section { padding: 16px 18px; border-top: 1px solid rgba(79,227,255,.3); }
+.sheet section:first-child { border-top: 0; }
+.sh-head { display: flex; justify-content: space-between; gap: 10px; }
+.sh-k { font-size: 11px; letter-spacing: .2em; color: var(--accent); margin: 0; text-transform: uppercase; }
+.sh-name { font-size: 24px; color: #fff; margin: 4px 0 2px; }
+.sh-sub { font-size: 13px; color: var(--muted); margin: 0; }
+.sh-close { width: 42px; height: 42px; border: 1px solid var(--accent); border-radius: 8px; font-size: 18px; flex: none; }
+.sh-meta { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sh-meta b { color: var(--accent); font-weight: 400; }
+.sh-text { font-size: 13px; line-height: 1.6; white-space: pre-line; margin: 0; }
+.sh-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.sh-list li::before { content: "· "; color: var(--accent); }
+.sh-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-tags span { border: 1px solid var(--fg); padding: 2px 8px; font-size: 12px; }
+.sh-hint { font-size: 13px; color: var(--muted); }
+
+.titleblock { position: fixed; right: 20px; bottom: 16px; display: flex; border: 1px solid var(--fg); font-size: 12px; font-weight: 700; background: rgba(14,50,102,.85); z-index: 5; }
+.titleblock div { padding: 6px 10px; border-left: 1px solid var(--fg); }
+.titleblock div:first-child { border-left: 0; }
+.titleblock small { display: block; text-transform: uppercase; font-size: 9px; font-weight: 400; color: var(--muted); letter-spacing: .1em; }
+
+@media (max-width: 1080px) {
+  .chip { grid-template-columns: 1fr; }
+  .sheet { position: static; margin-top: 0; }
+  .titleblock { position: static; margin: 0 16px 70px; width: max-content; }
+}
+@media (prefers-reduced-motion: reduce) { .board .flow, .board .trace-flow { animation: none; } }
+
+/* timeline open: the board shrinks to stay above it (178px = what is above the board; 380px = never smaller) */
+@media (min-width: 761px) {
+  .tl-open .board { max-height: max(380px, calc(100vh - var(--tl-h) - 178px)); }
+  .tl-open .sheet { max-height: max(260px, calc(100vh - var(--tl-h) - 100px)); }
+}
+
+/* phone: the board keeps a readable size and scrolls sideways */
+@media (max-width: 760px) { .chip-main { overflow-x: auto; } .board { min-width: 760px; } }

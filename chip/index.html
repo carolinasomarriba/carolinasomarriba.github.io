@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- =============================================================================
+     TECH — glowing blueprint circuit. URL: /chip/
+     Components: CV.chipParts (cv-data.js) · pins = each experience's techSkills
+     Positions: assets/data/layout.js (cpu, parts, pins)
+     Script: assets/js/pages/chip.js · colours: assets/css/chip.css
+     ============================================================================= -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech — Carolina Somarriba Pérez-Desoy</title>
+<!-- Zoom between pages: draw nothing before the whole page is built, otherwise the browser drops the zoom -->
+<link rel="expect" href="#page-ready" blocking="render">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/chip.css">
+</head>
+<body data-page="chip" data-root="../" class="page-chip">
+
+<main class="chip">
+  <section class="chip-main">
+    <p class="kicker"><span data-i18n="chipKicker"></span><span id="kickerSel"></span></p>
+    <h1 class="chip-title" data-i18n="chipTitle"></h1>
+    <svg id="board" class="board" viewBox="0 0 1000 640" role="img" data-i18n-aria="aBoard"></svg>
+  </section>
+
+  <aside class="sheet" id="sheet" aria-live="polite"><!-- datasheet, built by chip.js --></aside>
+
+  <div class="titleblock" aria-hidden="true">
+    <div><small data-i18n="sheetNo"></small>3/3</div><div><small data-i18n="scale"></small>1 : 0.001</div><div><small data-i18n="drawnBy"></small><span id="drawnBy"></span></div>
+  </div>
+</main>
+
+<script src="../assets/data/cv-data.js"></script>
+<script src="../assets/data/layout.js"></script>
+<script src="../assets/js/core/i18n.js"></script>
+<script src="../assets/js/core/dates.js"></script>
+<script src="../assets/js/core/selection.js"></script>
+<script src="../assets/js/core/cv.js"></script>
+<script src="../assets/js/core/timeline.js"></script>
+<script src="../assets/js/core/shell.js"></script>
+<script src="../assets/js/pages/chip.js"></script>
+<div id="page-ready" hidden></div><!-- keep it last, see the top of the file -->
+</body>
+</html>

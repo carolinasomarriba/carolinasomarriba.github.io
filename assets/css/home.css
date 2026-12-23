@@ -1,0 +1,79 @@
+/* =============================================================================
+   home.css — HOME PAGE · "Sea chart"
+   ============================================================================= */
+.page-home {
+  --bg: #0c4a52; --fg: #f3e9cf; --muted: #a9cfca; --line: #2f7079; --accent: #ff6b4a;
+  --bar-on-bg: #f3e9cf; --bar-on-fg: #0c4a52;
+  --tl-bg: #093b42; --tl-fg: #f3e9cf; --tl-muted: #a9cfca; --tl-line: #2f7079;
+  --tl-study: #f3e9cf; --tl-job: #ff6b4a; --tl-soc: #f3e9cf; --tl-tech: #ff6b4a; --tl-city: #a9cfca;
+  --f-head: "Fraunces", Georgia, serif; --f-body: "Space Grotesk", system-ui, sans-serif; --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+
+.home { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; max-width: 1440px; margin: 0 auto; }
+
+.home-name { font-family: var(--f-head); font-weight: 800; font-size: clamp(44px, 6vw, 72px); line-height: .98; letter-spacing: -.02em; margin: 0 0 20px; }
+/* name on the left, photo on the right (its size: --photo) */
+.home-id { --photo: clamp(104px, 11vw, 160px); display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 20px; }
+.home-id .home-name { margin: 0; }
+.home-photo { width: var(--photo); height: var(--photo); flex: none; object-fit: cover; border: 1px solid var(--muted); outline: 1px solid var(--line); outline-offset: 5px; }
+.home-name span { display: block; }
+.home-name span:last-child { color: var(--muted); }
+.home-intro { font-size: 18px; margin: 0 0 22px; max-width: 590px; }
+.home-h2 { font-family: var(--f-mono); font-weight: 400; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+
+.howto { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.howto a { display: grid; grid-template-columns: 26px 140px 1fr; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.howto a:hover b { color: var(--accent); }
+.howto code { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.howto-icon { width: 20px; height: 20px; border: 2px solid var(--accent); }
+.howto-icon.is-circle { border-radius: 50%; }
+.howto-icon.is-grid { background: repeating-linear-gradient(90deg, var(--accent) 0 2px, transparent 2px 5px), repeating-linear-gradient(0deg, var(--accent) 0 2px, transparent 2px 5px); width: 14px; height: 14px; border-width: 1px; }
+.howto-icon.is-chip { width: 14px; height: 14px; box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 6px var(--accent); }
+.home-outro { color: var(--muted); font-size: 15px; margin: 14px 0 20px; }
+
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.contacts a { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+.contacts a:hover { border-color: var(--fg); }
+.contacts small { display: block; font-family: var(--f-mono); font-size: 10px; color: var(--muted); letter-spacing: .08em; }
+.contacts svg { width: 18px; height: 18px; flex: none; }
+
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 13px 20px; border: 1px solid var(--line); text-decoration: none; font-size: 15px; }
+.btn[hidden] { display: none; }   /* no PDF yet (person.pdf empty) */
+.btn:hover { border-color: var(--fg); }
+
+/* ---- animation box (20 s loop; keyframes reused from the Home4 mockup) */
+.home-anim { margin: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.anim-box { position: relative; width: 100%; max-width: 640px; aspect-ratio: 4 / 3; border: 1px solid var(--line); overflow: hidden; background: var(--bg); }
+.anim-box svg.anim { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anim-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(243,233,207,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(243,233,207,.08) 1px, transparent 1px); background-size: 12.5% 16.66%; }
+.anim-label { position: absolute; left: 14px; right: 14px; top: 12px; display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 12px; pointer-events: none; }
+.anim-label span { background: var(--bg); padding: 3px 6px; }
+.anim-label.l1 { color: var(--fg); } .anim-label.l2 { color: var(--accent); } .anim-label.l3 { color: #e9d8a6; }
+.anim-dir { position: absolute; left: 14px; bottom: 12px; font-family: var(--f-mono); font-size: 11px; color: var(--muted); background: var(--bg); padding: 2px 6px; }
+.compass { position: absolute; right: 14px; bottom: 14px; width: 74px; height: 74px; opacity: .9; pointer-events: none; }
+.anim-jump { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.anim-jump a { opacity: 0; } .anim-jump a:focus-visible { opacity: 1; outline-offset: -4px; }
+
+.hz { animation-duration: 20s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-box: view-box; }
+.zw { animation-name: zw; } .zc { animation-name: zc; } .zp { animation-name: zp; }
+.l1 { animation-name: lw; } .l2 { animation-name: lc; } .l3 { animation-name: lp; } .di { animation-name: di; } .do { animation-name: do; }
+@keyframes zw { 0%,12% { transform: scale(1); opacity: 1 } 22%,80% { transform: scale(9); opacity: 0 } 90%,100% { transform: scale(1); opacity: 1 } }
+@keyframes zc { 0%,12% { transform: scale(.35); opacity: 0 } 22%,36% { transform: scale(1); opacity: 1 } 46%,58% { transform: scale(7); opacity: 0 } 68%,80% { transform: scale(1); opacity: 1 } 90%,100% { transform: scale(.35); opacity: 0 } }
+@keyframes zp { 0%,36% { transform: scale(.3); opacity: 0 } 46%,58% { transform: scale(1); opacity: 1 } 68%,100% { transform: scale(.3); opacity: 0 } }
+@keyframes lw { 0%,14% { opacity: 1 } 18%,86% { opacity: 0 } 90%,100% { opacity: 1 } }
+@keyframes lc { 0%,18% { opacity: 0 } 22%,38% { opacity: 1 } 42%,64% { opacity: 0 } 68%,82% { opacity: 1 } 86%,100% { opacity: 0 } }
+@keyframes lp { 0%,40% { opacity: 0 } 46%,58% { opacity: 1 } 62%,100% { opacity: 0 } }
+@keyframes di { 0%,10% { opacity: 0 } 13%,45% { opacity: 1 } 48%,100% { opacity: 0 } }
+@keyframes do { 0%,56% { opacity: 0 } 59%,89% { opacity: 1 } 92%,100% { opacity: 0 } }
+.dr { stroke-dasharray: 400; stroke-dashoffset: 400; animation: dr 20s infinite; }
+@keyframes dr { 0%,16% { stroke-dashoffset: 400 } 30%,100% { stroke-dashoffset: 0 } }
+.fl { stroke-dasharray: 5 15; animation: fl .9s linear infinite; }
+@keyframes fl { to { stroke-dashoffset: -20 } }
+@media (prefers-reduced-motion: reduce) { .zc, .zp, .l2, .l3, .do { display: none; } .zw, .l1 { animation: none !important; } }
+
+@media (max-width: 900px) {
+  .home { grid-template-columns: 1fr; }
+  .home-id { --photo: clamp(84px, 24vw, 140px); }
+  .howto a { grid-template-columns: 22px 1fr; } .howto code { display: none; }
+}
