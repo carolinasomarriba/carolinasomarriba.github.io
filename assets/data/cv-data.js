@@ -49,7 +49,7 @@ window.CV = {
       linkedin: "https://www.linkedin.com/in/carolina-somarriba-pérez-desoy",
       email:    "cbsomarriba@gmail.com"
     },
-    photo: "",             // square picture next to the name on the home page: put it in assets/img/ and write its path here. "" = empty square.
+    photo: "assets/img/photo.jpg",   // square picture next to the name on the home page: put it in assets/img/ and write its path here. "" = empty square.
     // PDF CV, one per language ("" hides the button). Made from the folder cv-pdf (python build.py copies them here).
     pdf: {
       en: "assets/cv/CV-Carolina-Somarriba-EN.pdf",

@@ -31,7 +31,7 @@ assets/
     base.css            shared look (top bar, timeline drawer, transitions)
     home.css world.css city.css chip.css   each page's colours (variables at the top)
   vendor/               d3-geo, d3-array, topojson-client (ISC licences), world map data
-  img/                  flags (and the photo, once there is one)
+  img/                  flags, and photo.jpg (home page)
 ```
 
 Load order in every page (keep it): data → core (i18n, dates, selection, cv) → timeline → shell → page script.
@@ -75,7 +75,7 @@ git commit -m "what changed"
 git push
 ```
 
-After changing a `.css` or `.js` file, also raise the version number `?v=1` in the four `index.html` (`?v=2`, …; one
+After changing a `.css` or `.js` file, also raise the version number `?v=2` in the four `index.html` (`?v=3`, …; one
 search-and-replace): phones and browsers then take the new files at once instead of the ones they kept.
 
 All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub to serve the files as they are.
@@ -86,4 +86,3 @@ All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub 
 - Page transitions (zoom in / zoom out) use the browser's View Transitions; browsers without
   them get a simpler version (`shell.js`). Going back to the home page has no effect, on purpose. With "reduce motion" on, every animation becomes a short fade or stops.
 - Keyboard: every clickable item is reachable with Tab and activates with Enter; Esc clears the selection.
-- Still to provide: the real photo.
