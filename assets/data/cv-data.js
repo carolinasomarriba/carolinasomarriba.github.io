@@ -46,7 +46,12 @@ window.CV = {
     // CONTACTS — fill in. Leave "" to hide a button. (No phone number, by choice.)
     contacts: {
       github:   "https://github.com/casomarr",
-      linkedin: "https://www.linkedin.com/in/carolina-somarriba-pérez-desoy",
+      linkedin: {   // the profile in the page's language (no Catalan on LinkedIn: Spanish instead)
+        en: "https://www.linkedin.com/in/carolina-somarriba-p%C3%A9rez-desoy/?locale=en-US",
+        es: "https://www.linkedin.com/in/carolina-somarriba-p%C3%A9rez-desoy/?locale=es-ES",
+        fr: "https://www.linkedin.com/in/carolina-somarriba-p%C3%A9rez-desoy/?locale=fr-FR",
+        ca: "https://www.linkedin.com/in/carolina-somarriba-p%C3%A9rez-desoy/?locale=es-ES"
+      },
       email:    "cbsomarriba@gmail.com"
     },
     photo: "assets/img/photo.jpg",   // square picture next to the name on the home page: put it in assets/img/ and write its path here. "" = empty square.

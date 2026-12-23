@@ -24,10 +24,10 @@
     document.getElementById("outro").textContent = I18N.t(P.outro);
 
     // contacts: a button only for the ones filled in cv-data.js
-    const c = P.contacts, box = document.getElementById("contacts");
+    const c = P.contacts, linkedin = I18N.t(c.linkedin), box = document.getElementById("contacts");
     const items = [
       ["github", "GitHub", c.github, c.github && c.github.replace(/^https?:\/\/(www\.)?github\.com\//, "")],
-      ["linkedin", "LinkedIn", c.linkedin, c.linkedin && c.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "").replace(/\/$/, "")],
+      ["linkedin", "LinkedIn", linkedin, linkedin && decodeURI(linkedin).replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "").replace(/\/?(\?.*)?$/, "")],
       ["email", I18N.ui("email"), c.email && "mailto:" + c.email, c.email]
     ].filter(x => x[2]);
     box.innerHTML = items.map(([k, label, href, shown]) =>

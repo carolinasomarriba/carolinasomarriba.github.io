@@ -75,7 +75,7 @@ git commit -m "what changed"
 git push
 ```
 
-After changing a `.css` or `.js` file, also raise the version number `?v=8` in the four `index.html` (`?v=9`, …; one
+After changing a `.css` or `.js` file, also raise the version number `?v=9` in the four `index.html` (`?v=10`, …; one
 search-and-replace): phones and browsers then take the new files at once instead of the ones they kept.
 
 All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub to serve the files as they are.
