@@ -31,7 +31,7 @@ assets/
     base.css            shared look (top bar, timeline drawer, transitions)
     home.css world.css city.css chip.css   each page's colours (variables at the top)
   vendor/               d3-geo, d3-array, topojson-client (ISC licences), world map data
-  img/                  flags, avatar
+  img/                  flags (and the photo, once there is one)
 ```
 
 Load order in every page (keep it): data → core (i18n, dates, selection, cv) → timeline → shell → page script.
@@ -49,7 +49,7 @@ Load order in every page (keep it): data → core (i18n, dates, selection, cv) �
 | move a station / a chip component | `layout.js` |
 | resize a chip component | `layout.js` → `partSizes`; its drawing: `chip.js` → `SYMBOLS` |
 | change how a chip wire goes round something | `layout.js` → `routes`; the wiring rules are written just above `parts`, check with `chip/?check` |
-| change the photo of the home page | put it in `assets/img/`, then `person.photo` in `cv-data.js` (`""` hides it) |
+| change the photo of the home page | put it in `assets/img/`, then `person.photo` in `cv-data.js` (`""` = empty square) |
 | change the zoom between pages | `base.css` → `--zoom-leave`, `--zoom-enter`, `vt-…` keyframes (and `LEAVE_MS` in `shell.js`) |
 | add a chip component | `CV.chipParts` + its position in `layout.js` → `parts` |
 | translate a text | write it as `{ en: "…", es: "…", fr: "…", ca: "…" }` (a missing language falls back to `en`). Skills: `CV.skillNames`; cities: `names` |

@@ -49,7 +49,7 @@ window.CV = {
       linkedin: "https://www.linkedin.com/in/carolina-somarriba-pérez-desoy",
       email:    "cbsomarriba@gmail.com"
     },
-    photo: "assets/img/me.png",   // square picture next to the name on the home page; put yours in assets/img/. "" hides it.
+    photo: "",             // square picture next to the name on the home page: put it in assets/img/ and write its path here. "" = empty square.
     pdf: ""                // put your PDF in assets/ (e.g. assets/cv.pdf) and write that path here. "" hides the button.
   },
 

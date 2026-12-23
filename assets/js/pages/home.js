@@ -19,7 +19,7 @@
     document.getElementById("kicker").textContent = I18N.t(P.kicker);
     document.getElementById("name").innerHTML = P.nameLines.map(l => `<span>${l}</span>`).join("");
     const photo = document.getElementById("photo");
-    if (P.photo) { photo.src = P.photo; photo.alt = P.nameLines.join(" "); photo.hidden = false; }
+    photo.innerHTML = P.photo ? `<img src="${P.photo}" alt="${P.nameLines.join(" ")}">` : "";   // no photo = empty square
     document.getElementById("intro").textContent = I18N.t(P.intro);
     document.getElementById("outro").textContent = I18N.t(P.outro);
 

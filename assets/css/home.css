@@ -15,7 +15,8 @@
 /* name on the left, photo on the right (its size: --photo) */
 .home-id { --photo: clamp(104px, 11vw, 160px); display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 0 20px; }
 .home-id .home-name { margin: 0; }
-.home-photo { width: var(--photo); height: var(--photo); flex: none; object-fit: cover; border: 1px solid var(--muted); outline: 1px solid var(--line); outline-offset: 5px; }
+.home-photo { width: var(--photo); height: var(--photo); flex: none; border: 1px solid var(--muted); outline: 1px solid var(--line); outline-offset: 5px; }
+.home-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .home-name span { display: block; }
 .home-name span:last-child { color: var(--muted); }
 .home-intro { font-size: 18px; margin: 0 0 22px; max-width: 590px; }
