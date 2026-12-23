@@ -140,14 +140,16 @@ window.Timeline = (function () {
     // each candidate = [other side?, distance pushed away, sideways nudge]; the nudge comes first: it costs no height
     const nudges = center ? [0, 8, -8, 16, -16, 24, -24] : [0];
     // place (arcs layout): own list of sideways nudges, then a row above everything (or a second row if that one is full), joined by a thin line
+    // it.centerName (cv-data.js): first try the exact middle of the arc, closer to its neighbours, then the middle in a row above
+    const middle = it.centerName && place ? [[false, 0, 0, 3], [false, place.top - o, 0], [false, place.top - o + step + 4, 0]] : [];
     const cands = d.h && place
-      ? place.nudges.map(n => [false, 0, n]).concat(...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
+      ? middle.concat(place.nudges.map(n => [false, 0, n]), ...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
       : d.h
       ? nudges.map(n => [false, 0, n]).concat([1, 2, 3].map(k => [false, k * step]), [0, 1, 2].map(k => [true, k * step]))
       : [0, 1, -1, 2, -2, 3].map(k => [false, k * step]);
     const [ax, ay] = d.P(t, o - 3 * side);
     for (let i = 0; i <= cands.length; i++) {
-      const [flip, shift, nudge = 0] = cands[Math.min(i, cands.length - 1)];
+      const [flip, shift, nudge = 0, gap = place ? 8 : 3] = cands[Math.min(i, cands.length - 1)];
       const s = flip ? -side : side;
       const oo = flip ? o - 16 * side : o;
       const nb = d.boxes.length, ng = d.g.childNodes.length;
@@ -164,7 +166,7 @@ window.Timeline = (function () {
         text(d, x + 6, y + N * 0.35 + Y + 2, yrs, Y, "tl-years", "start", 400, it.id);
       }
       const fresh = d.boxes.slice(nb), old = d.boxes.slice(0, nb).concat(d.obst);
-      const ok = !fresh.some(a => old.some(b => hit(a, b, place ? 8 : 3)));
+      const ok = !fresh.some(a => old.some(b => hit(a, b, gap)));
       if (ok || i === cands.length) {
         if (shift || flip) {                                  // leader line back to the mark
           const b0 = fresh.find(b => b.y0 === Math.min(...fresh.map(f => f.y0))), end = Math.max(...fresh.map(f => f.y1));
