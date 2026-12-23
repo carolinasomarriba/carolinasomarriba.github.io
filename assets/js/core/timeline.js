@@ -148,7 +148,7 @@ window.Timeline = (function () {
     // it.centerName (cv-data.js): first try the exact middle of the arc, closer to its neighbours, then the middle in a row above
     const middle = it.centerName && place ? [[false, 0, 0, 3], [false, place.top - o, 0], [false, place.top - o + step + 4, 0]] : [];
     const cands = d.h && place
-      ? middle.concat(place.nudges.map(n => [false, 0, n]), ...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
+      ? middle.concat(place.rowsOnly ? [] : place.nudges.map(n => [false, 0, n]), ...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
       : d.h
       ? nudges.map(n => [false, 0, n]).concat([1, 2, 3].map(k => [false, k * step]), [0, 1, 2].map(k => [true, k * step]))
       : Array.from({ length: 41 }, (_, i) => [false, 2 * (i % 2 ? -1 : 1) * Math.ceil(i / 2)]);   // phone: the nearest free place, above first (2 px at a time)
@@ -233,6 +233,26 @@ window.Timeline = (function () {
   }
   const arcCmd = (a, b, g, h) => [["M", [[a, g]]], ["C", [[a, g + h * 4 / 3], [b, g + h * 4 / 3], [b, g]]]];
 
+  /** height of an item's arc (whose top is h) at the moment t */
+  function arcHeight(it, t, h) {
+    const x = (t - Dates.start(it)) / (Dates.end(it) - Dates.start(it));
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 30; i++) { const s = (lo + hi) / 2; s * s * (3 - 2 * s) < x ? lo = s : hi = s; }
+    return 4 * h * lo * (1 - lo);
+  }
+  /** labelLeft (cv-data.js): where the thin line can go down to the left half of the arc without touching
+      a name or a job's arc: the middle of the widest free gap. null = no such place (narrow window). */
+  function leftSpot(d, it, h) {
+    const a = Dates.start(it), m = (a + Dates.end(it)) / 2;
+    const jobs = CVData.jobs().map(j => [d.P(Dates.start(j), 0)[0], d.P(Dates.end(j), 0)[0]]);
+    const free = x => !jobs.some(([l, r]) => x > l - 4 && x < r + 4) && !d.boxes.some(b => b.y1 < -SIZE.arcs.base && x > b.x0 - 4 && x < b.x1 + 4);
+    let best = null, run = [];
+    const close = () => { if (run.length && (!best || run.length > best.length)) best = run; run = []; };
+    for (let k = 1; k <= 60; k++) { const t = a + (m - a) * k / 60; free(d.P(t, 0)[0]) ? run.push(t) : close(); }
+    close();
+    return best && best[Math.floor(best.length / 2)];
+  }
+
   /* ---------------------------------------------------------------- LAYOUTS */
   const LAYOUTS = {
 
@@ -258,7 +278,11 @@ window.Timeline = (function () {
       const NUDGES = [0]; for (let n = 6; n <= 60; n += 6) NUDGES.push(n, -n);
       CVData.jobs().forEach(it => label(d, it, mid(it), A.base + job + 4, 1, true));
       CVData.studies().slice().sort((a, b) => d.h ? span(a) - span(b) : 0)                 // shortest first: they have the least room
-        .forEach(it => label(d, it, mid(it), A.base + study + 4, 1, true, { nudges: NUDGES, top }));
+        .forEach(it => {
+          const t = d.h && it.labelLeft ? leftSpot(d, it, study) : null;
+          if (t === null) label(d, it, mid(it), A.base + study + 4, 1, true, { nudges: NUDGES, top });
+          else label(d, it, t, A.base + arcHeight(it, t, study) + 4, 1, true, { nudges: NUDGES, top, rowsOnly: true });
+        });
     },
 
     /** Swimlanes (Priestley): CITY · STUDY · WORK, square bars */

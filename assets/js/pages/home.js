@@ -40,7 +40,7 @@
 
   /* ---------------------------------------------------------------- 2 · animation */
 
-  /* The chip of the animation: the CPU of the Chip page, with a few blue and yellow wires. */
+  /* The chip of the animation: the CPU of the Chip page, with a few blue and yellow wires. Current flows in the blue ones only. */
   function chip() {
     const BLUE = "#4fe3ff", GOLD = "#f5c542";
     const blue = "M245 240H40M395 240H600M320 165V50M320 315V430";
@@ -50,7 +50,7 @@
     let legs = "";
     for (let i = 0; i < 9; i++) { const a = -60 + i * 15; legs += `M${320 + a} 156v9M${320 + a} 315v9M236 ${240 + a}h9M395 ${240 + a}h9`; }
     return `<g fill="none">
-      <path d="${gold}" stroke="${GOLD}" stroke-width="2.5" opacity=".7"/><path class="fl" d="${gold}" stroke="${GOLD}" stroke-width="3"/>
+      <path d="${gold}" stroke="${GOLD}" stroke-width="2.5" opacity=".85"/>
       <path d="${blue}" stroke="${BLUE}" stroke-width="12" opacity=".2"/><path d="${blue}" stroke="${BLUE}" stroke-width="4"/><path class="fl" d="${blue}" stroke="#fff" stroke-width="2.5"/>
       ${ends([[80, 110], [560, 110], [80, 370], [560, 370], [235, 110], [405, 110], [235, 370], [405, 370]], GOLD)}${ends([[40, 240], [600, 240], [320, 50], [320, 430]], BLUE)}
       <path d="${legs}" stroke="${GOLD}" stroke-width="4"/>
@@ -76,7 +76,8 @@
     <rect width="${W}" height="${H}" fill="#0c4a52"/>
     <path d="${path(grat)}" fill="none" stroke="#1d6068" stroke-width=".6"/>
     <path d="${path(land)}" fill="#e9d8a6" fill-opacity=".85" stroke="#0c4a52" stroke-width=".4"/>
-    <circle cx="${bx}" cy="${by}" r="3" fill="#ff6b4a"/><circle cx="${bx}" cy="${by}" r="9" fill="none" stroke="#ff6b4a"/>
+    <g fill="#ff6b4a" fill-opacity=".18" stroke="#e2401c" stroke-width="3">${[0, 1].map(k => `<circle class="wave" style="animation-delay:-${k * 1.2}s" cx="${bx}" cy="${by}" r="34"/>`).join("")}</g>
+    <circle class="blip" cx="${bx}" cy="${by}" r="6" fill="#e2401c" stroke="#fff" stroke-width="1.5"/>
   </g>
   <g class="hz zc" style="transform-origin:320px 240px">
     <rect width="${W}" height="${H}" fill="#0c4a52"/>

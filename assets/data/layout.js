@@ -46,8 +46,8 @@ window.LAYOUT = {
   /* RULES · how the chip is wired (keep them when you move or add something)
      1. A skill is linked to EXPERIENCES only, never to another skill.
      2. One link per skill and experience, never two.
-     3. Straight line first: put a pin in line with its components, and a component in line with
-        the CPU, so the wire has no bend. A bend is only there to go round something.
+     3. Skills: straight line first, put a pin in line with its components, so the wire has no bend.
+        CPU: its wires leave from the middle of each side, like on a real chip, and bend to the components.
      4. No wire crosses another one, or passes over / under / between pins, a component or a name.
      5. Parallel wires keep at least 12 px between them (8 px in the fan of École 42).
      6. One separate wire per link: two wires of a skill never touch or share a stretch, and they

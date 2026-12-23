@@ -90,6 +90,7 @@ window.CV = {
      city:        id from CV.cities (where it happened)
      degree:      optional, kind of studies, written on the timeline between the name and the years
      timelineName: optional, name on the timeline when it differs from `short`
+     labelLeft:   true = on a computer, the name moves above the left half of its arc (so its line does not cross a job)
      phoneLine:   true = on a phone, a thin line joins the name to its arc on the timeline
      domain:      "soc" | "tech" | "both" | "root"  → used by the "storyline" timeline layout
      socialSkills: stations on the City (metro) page   — only if the entry has a metro line
@@ -129,7 +130,7 @@ window.CV = {
                   ca: "Macalester és un prestigiós liberal arts college de Saint Paul (Minnesota), fundat el 1874 i conegut per la seva vocació internacional i les seves classes reduïdes, basades en el debat.\nHi vaig dedicar el meu any d’intercanvi al medi ambient i a les ciutats, cosa que em va donar una primera mirada, més pràctica, sobre com interactuen les persones, l’espai i la sostenibilitat. El format de seminari reduït implicava aprendre debatent, qüestionant i fent treball de camp, i no només escoltant. Va ser també un any de curiositat: vaig triar assignatures molt allunyades del meu recorregut habitual, del japonès a l’alimentació i la cultura, passant per la justícia transicional, que van ampliar la meva manera de mirar les societats." } },
 
     { id: "sp-master", name: "Sciences Po – Governing the Large Metropolis", short: { en: "Sciences Po MA", es: "Sciences Po Máster", fr: "Sciences Po Master", ca: "Sciences Po Màster" }, timelineName: "Sciences Po", degree: { en: "Master", es: "Máster", fr: "Master", ca: "Màster" }, subtitle: { en: "Urban School master", es: "Máster, Escuela Urbana", fr: "Master, École urbaine", ca: "Màster, Escola Urbana" },
-      start: "2018-07", end: "2020-07", city: "paris-2", domain: "both", phoneLine: true,
+      start: "2018-07", end: "2020-07", city: "paris-2", domain: "both", phoneLine: true, labelLeft: true,
       socialSkills: ["Law", "Environmental Studies", "Mobility Studies", "Economics", "Urban Safety", "Field Studies", "Sociology", "Statistics", "Urban Governance", "Public Policies"],
       techSkills: ["R", "Stata", "QGIS"],
       text: { en: "Sciences Po is one of France's best-known institutions in the social sciences. Founded in 1872, it is selective and demanding, and it trains students to analyse public questions with rigor.\nOn the technical side, Sciences Po is where I learned to work with data. Through the master's quantitative courses, I learned how to use tools for statistical analysis and for cartography, the first time I combined programming tools with the study of cities. It's where the idea of bringing together social sciences and tech first started to take shape.",

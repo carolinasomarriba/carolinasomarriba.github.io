@@ -137,23 +137,21 @@
     }
   };
 
-  /** bus from a component to the CPU: straight if they face each other, else Z-shaped */
-  function busPath(p, i, n) {
-    const L = CX - C.w / 2, R = CX + C.w / 2, T = CY - C.h / 2, B = CY + C.h / 2;
-    const dx = p.x - CX, dy = p.y - CY;
-    // straight line whenever the component and the CPU face each other (rule 3 in layout.js)
-    const y0 = Math.max(T, p.y - p.h / 2), y1 = Math.min(B, p.y + p.h / 2), x0 = Math.max(L, p.x - p.w / 2), x1 = Math.min(R, p.x + p.w / 2);
-    if (y1 - y0 >= 12) return `M${p.x + (dx < 0 ? p.w / 2 : -p.w / 2)},${(y0 + y1) / 2}H${dx < 0 ? L : R}`;
-    if (x1 - x0 >= 12) return `M${(x0 + x1) / 2},${p.y + (dy < 0 ? p.h / 2 : -p.h / 2)}V${dy < 0 ? T : B}`;
-    const spread = k => (k + 1) / (n + 1);
-    if (Math.abs(dx) > Math.abs(dy) * 1.1) {                    // enters from left / right
-      const sideX = dx < 0 ? L : R, startX = p.x + (dx < 0 ? p.w / 2 : -p.w / 2);
-      const ey = T + C.h * spread(i), mx = (startX + sideX) / 2;
-      return `M${startX},${p.y}H${mx}V${ey}H${sideX}`;
+  /** RULE · every wire to the CPU leaves from the MIDDLE of one of its sides, as on a real chip (the legs around
+      the middle: one per component on that side) and reaches the middle of the component's facing side,
+      with two bends. i = rank of the component on its side, n = how many there are. */
+  const LEGS = 8, legStep = size => (size - 28) / (LEGS - 1);      // legs per side of the CPU, px between two legs
+  const BEND = 44;                                                // px between the CPU and the bends (the same all around)
+  const bend = (from, to) => to + Math.sign(from - to) * Math.min(BEND, Math.abs(from - to) / 2);
+  function busPath(p, i, n, side) {
+    const hor = side === "L" || side === "R", sign = side === "L" || side === "T" ? -1 : 1;
+    const leg = (i - (n - 1) / 2) * legStep(hor ? C.h : C.w);
+    if (hor) {
+      const from = p.x - sign * p.w / 2, to = CX + sign * C.w / 2, y = CY + leg;
+      return Math.abs(p.y - y) < 1 ? `M${from},${y}H${to}` : `M${from},${p.y}H${bend(from, to)}V${y}H${to}`;
     }
-    const sideY = dy < 0 ? T : B, startY = p.y + (dy < 0 ? p.h / 2 : -p.h / 2);
-    const ex = L + C.w * spread(i), my = (startY + sideY) / 2;     // enters from top / bottom
-    return `M${p.x},${startY}V${my}H${ex}V${sideY}`;
+    const from = p.y - sign * p.h / 2, to = CY + sign * C.h / 2, x = CX + leg;
+    return Math.abs(p.x - x) < 1 ? `M${x},${from}V${to}` : `M${p.x},${from}V${bend(from, to)}H${x}V${to}`;
   }
 
   /** traces decided in layout.js: a written route (LAYOUT.routes), or a straight line when a pin
@@ -263,19 +261,18 @@
     const sideOf = p => { const dx = p.x - CX, dy = p.y - CY; return Math.abs(dx) > Math.abs(dy) * 1.1 ? (dx < 0 ? "L" : "R") : (dy < 0 ? "T" : "B"); };
     const bySide = {};
     PARTS.forEach(p => (bySide[sideOf(p)] ||= []).push(p));
-    Object.values(bySide).forEach(list => list.sort((a, b) => (a.y - b.y) || (a.x - b.x)).forEach((p, i) => {
-      const d = busPath(p, i, list.length);
+    Object.entries(bySide).forEach(([side, list]) => list.sort((a, b) => (a.y - b.y) || (a.x - b.x)).forEach((p, i) => {
+      const d = busPath(p, i, list.length, side);
       el("path", { d, class: "bus", "data-id": p.item.id }, gBus);
       el("path", { d, class: "flow", "data-id": p.item.id }, gBus);
     }));
 
     // CPU
     const cpu = el("g", { class: "cpu" }, svg);
-    for (let k = 0; k < 9; k++) {
-      const x = CX - C.w / 2 + 14 + k * (C.w - 28) / 8, y = CY - C.h / 2 + 12 + k * (C.h - 24) / 8;
-      el("line", { x1: x, y1: CY - C.h / 2 - 8, x2: x, y2: CY - C.h / 2, class: "leg" }, cpu);
-      el("line", { x1: x, y1: CY + C.h / 2, x2: x, y2: CY + C.h / 2 + 8, class: "leg" }, cpu);
-      if (k < 7) { el("line", { x1: CX - C.w / 2 - 8, y1: y, x2: CX - C.w / 2, y2: y, class: "leg" }, cpu); el("line", { x1: CX + C.w / 2, y1: y, x2: CX + C.w / 2 + 8, y2: y, class: "leg" }, cpu); }
+    for (let k = 0; k < LEGS; k++) {
+      const x = CX - C.w / 2 + 14 + k * legStep(C.w), y = CY - C.h / 2 + 14 + k * legStep(C.h);
+      [[x, CY - C.h / 2, 0, -8], [x, CY + C.h / 2, 0, 8], [CX - C.w / 2, y, -8, 0], [CX + C.w / 2, y, 8, 0]]
+        .forEach(([x1, y1, dx, dy]) => el("line", { x1, y1, x2: x1 + dx, y2: y1 + dy, class: "leg" }, cpu));
     }
     el("rect", { x: CX - C.w / 2, y: CY - C.h / 2, width: C.w, height: C.h, rx: 8, class: "body" }, cpu);
     el("rect", { x: CX - C.w / 2 + 14, y: CY - C.h / 2 + 14, width: C.w - 28, height: C.h - 28, rx: 3, class: "die" }, cpu);
