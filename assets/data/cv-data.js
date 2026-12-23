@@ -30,7 +30,7 @@ window.CV = {
     name: "Carolina Somarriba Pérez-Desoy",
     nameLines: ["Carolina", "Somarriba", "Pérez-Desoy"],     // how the name breaks on the home page
     initials: ["CS", "PD"],                                   // logo top-left (2nd part in accent colour)
-    kicker: { en: "Social & Data Science", es: "Ciencias sociales y ciencia de datos", fr: "Sciences sociales et science des données", ca: "Ciències socials i ciència de dades" },
+    kicker: { en: "Social & Data Scientist", es: "Científica social y de datos", fr: "Sciences sociales et science des données", ca: "Científica social i de dades" },
     intro: {
       en: "Data explains the world only if you understand the people behind it, and tools only help if they’re built for them. So I specialised in both social sciences and tech.",
       es: "Los datos solo explican el mundo si entiendes a las personas que hay detrás, y las herramientas solo ayudan si están hechas para ellas. Por eso me he especializado en ciencias sociales y en tecnología.",
