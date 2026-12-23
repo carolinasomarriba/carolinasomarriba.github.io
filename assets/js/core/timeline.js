@@ -24,7 +24,7 @@ window.Timeline = (function () {
   let host = null;                       // the .tl-canvas element
   const SIZE = {                         // geometry, in px (tweak here)
     padLeft: 78, padRight: 46,           // horizontal
-    padTop: 34, padBottom: 34, phoneAxisX: 84, // vertical
+    padTop: 34, padBottom: 34, phoneAxisX: 84, phoneCitySize: 10, // vertical (phoneAxisX = smallest place left of the axis)
     cityBand: 14, nameSize: 12, yearSize: 11, axisSize: 11,
     // arcs: on a computer their height follows the window, so that the whole drawer takes about
     // `screenShare` of it (0.25 = a quarter). `rest` = everything that is not an arc (labels, axis,
@@ -61,6 +61,10 @@ window.Timeline = (function () {
       d.H = 760;
       d.sc = makeScale(d.H - SIZE.padTop - SIZE.padBottom);
       d.y0 = SIZE.padTop; d.base = SIZE.phoneAxisX;
+      // full city names on the left of the years, one word per line: the axis moves right to make room for the longest word
+      const words = CVData.cities().flatMap(c => CVData.cityName(c).split(" "));
+      d.monoFont = css.getPropertyValue("--f-mono");
+      d.base = Math.max(SIZE.phoneAxisX, 46 + Math.max(...words.map(w => textW(d, w, SIZE.phoneCitySize, 600, d.monoFont))));
     }
     d.vcol = null;                               // phone: x offset of the single label column
 
@@ -80,8 +84,8 @@ window.Timeline = (function () {
 
   /* text width with the real font */
   const ctx = document.createElement("canvas").getContext("2d");
-  function textW(d, txt, size, weight) {
-    ctx.font = `${weight || 400} ${size}px ${d.font}`;
+  function textW(d, txt, size, weight, font = d.font) {
+    ctx.font = `${weight || 400} ${size}px ${font}`;
     return ctx.measureText(txt).width;
   }
 
@@ -131,6 +135,7 @@ window.Timeline = (function () {
 
   /** Label for an item: bold name, kind of studies (`degree`, if any), years, one under the other. Auto-placed (see header). */
   function label(d, it, t, o, side = 1, center = false, place = null) {
+    const mark = d.P(t, o - 3 * side);                                                  // the item's own mark (top of its arc)
     if (!d.h && d.vcol !== null) { o = d.vcol; side = 1; center = false; }
     const name = I18N.t(it.timelineName || it.short || it.name), kind = it.degree ? I18N.t(it.degree) : "";
     const yrs = Dates.label(it) + (kind && !d.h ? " · " + kind : "");                  // phone: beside the years, there is room
@@ -146,8 +151,8 @@ window.Timeline = (function () {
       ? middle.concat(place.nudges.map(n => [false, 0, n]), ...[0, 1].map(row => place.nudges.map(n => [false, place.top - o + row * (step + 4), n])))
       : d.h
       ? nudges.map(n => [false, 0, n]).concat([1, 2, 3].map(k => [false, k * step]), [0, 1, 2].map(k => [true, k * step]))
-      : [0, 1, -1, 2, -2, 3].map(k => [false, k * step]);
-    const [ax, ay] = d.P(t, o - 3 * side);
+      : Array.from({ length: 41 }, (_, i) => [false, 2 * (i % 2 ? -1 : 1) * Math.ceil(i / 2)]);   // phone: the nearest free place, above first (2 px at a time)
+    const [ax, ay] = mark;
     for (let i = 0; i <= cands.length; i++) {
       const [flip, shift, nudge = 0, gap = place ? 8 : 3] = cands[Math.min(i, cands.length - 1)];
       const s = flip ? -side : side;
@@ -168,7 +173,7 @@ window.Timeline = (function () {
       const fresh = d.boxes.slice(nb), old = d.boxes.slice(0, nb).concat(d.obst);
       const ok = !fresh.some(a => old.some(b => hit(a, b, gap)));
       if (ok || i === cands.length) {
-        if (shift || flip) {                                  // leader line back to the mark
+        if (d.h ? shift || flip : it.phoneLine) {             // leader line back to the mark (phone: only for phoneLine: true in cv-data.js)
           const b0 = fresh.find(b => b.y0 === Math.min(...fresh.map(f => f.y0))), end = Math.max(...fresh.map(f => f.y1));
           const tx = d.h ? ax : b0.x0 - 2, ty = d.h ? (s > 0 ? end + 1 : b0.y0 - 1) : (b0.y0 + end) / 2;
           d.el("line", { x1: ax, y1: ay, x2: tx, y2: ty, class: "tl-leader", "data-id": it.id });
@@ -208,13 +213,23 @@ window.Timeline = (function () {
     CVData.cities().forEach((c, i) => {
       const a = Dates.start(c), b = Dates.end(c);
       bar(d, a, b, o, SIZE.cityBand, "tl-city " + (i % 2 ? "is-odd" : "is-even"), c.id);
-      const room = d.h ? d.px(a, b) - 4 : SIZE.cityBand + 40;
-      const txt = [CVData.cityName(c), c.code].find(s => textW(d, s, SIZE.yearSize, 600) <= room);
-      if (!txt) return;
       const [x, y] = d.P((a + b) / 2, o);
-      if (d.h) text(d, x, y + 4, txt, SIZE.yearSize, "tl-city-label", "middle", 600, c.id);
-      else if (d.px(a, b) > 14) text(d, d.base - 44, y + 4, c.code, SIZE.yearSize, "tl-city-label is-side", "end", 600, c.id);
+      if (!d.h) {                                              // phone: full name, one word per line
+        const size = SIZE.phoneCitySize, words = CVData.cityName(c).split(" ");
+        words.forEach((w, k) => text(d, d.base - 44, y + size * 0.35 + (k - (words.length - 1) / 2) * size, w, size, "tl-city-label is-side", "end", 600, c.id));
+        return;
+      }
+      const txt = [CVData.cityName(c), c.code].find(s => textW(d, s, SIZE.yearSize, 600) <= d.px(a, b) - 4);
+      if (txt) text(d, x, y + 4, txt, SIZE.yearSize, "tl-city-label", "middle", 600, c.id);
     });
+  }
+  /** Phone: height left for the job arcs once the longest label has its place, so that no label is cut on the right */
+  function phoneRoom(d) {
+    const all = CVData.studies().concat(CVData.jobs());
+    const longest = Math.max(...all.map(it => Math.max(
+      textW(d, I18N.t(it.timelineName || it.short || it.name), SIZE.nameSize, 700),
+      textW(d, Dates.label(it) + (it.degree ? " · " + I18N.t(it.degree) : ""), SIZE.yearSize, 400, d.monoFont))));
+    return Math.max(30, d.W - d.base - SIZE.arcs.base - 16 - 6 - longest - 6);      // 16 and 6: gaps around the arc and the label
   }
   const arcCmd = (a, b, g, h) => [["M", [[a, g]]], ["C", [[a, g + h * 4 / 3], [b, g + h * 4 / 3], [b, g]]]];
 
@@ -224,8 +239,8 @@ window.Timeline = (function () {
     /** TB1 · bounce arcs: studies = low arcs, jobs = high arcs, width = real duration */
     arcs(d) {
       const A = SIZE.arcs;
-      const job = d.h ? Math.max(A.jobMin, Math.min(A.jobMax, innerHeight * A.screenShare - A.rest)) : A.phoneJob;
-      const study = d.h ? job * A.study : A.phoneStudy;
+      const job = d.h ? Math.max(A.jobMin, Math.min(A.jobMax, innerHeight * A.screenShare - A.rest)) : Math.min(A.phoneJob, phoneRoom(d));
+      const study = d.h ? job * A.study : Math.min(A.phoneStudy, job * 0.7);
       d.vcol = A.base + job + 16;
       axis(d); cityBand(d, 14);
       const groups = [["study", study, CVData.studies()], ["job", job, CVData.jobs()]];

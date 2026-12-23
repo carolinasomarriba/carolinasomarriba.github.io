@@ -321,6 +321,10 @@
   }
 
   /* ---------------------------------------------------------------- 3 · ticket */
+  // Long skill words: where they may be cut, with a hyphen, when the ticket's column is too narrow ("|" = possible cut)
+  const CUTS = ["Environ|mental", "environne|mentales", "ambien|tales", "ambien|tals", "Anthro|pology", "Anthro|pologie", "Antro|pología", "Antro|pologia",
+                "Gouver|nance", "Gover|nance", "Gober|nanza", "Gover|nança", "Statis|tiques", "Statis|tics", "Esta|dística"];
+  const hyphenate = s => CUTS.reduce((t, w) => t.replace(w.replace("|", ""), w.replace("|", "\u00AD")), s);
   let shown = LINES.find(l => l.letter === "G") || LINES[0];      // ticket shown before any click
   const TRAIN_ICON = '<svg class="tk-pict" viewBox="0 0 56 72" aria-hidden="true"><rect x="6" y="4" width="44" height="50" rx="10" fill="currentColor"/><rect x="12" y="14" width="32" height="18" rx="3" fill="#fff"/><circle cx="16" cy="44" r="4" fill="#fff"/><circle cx="40" cy="44" r="4" fill="#fff"/><rect x="22" y="42" width="12" height="3" fill="#fff"/><path d="M14 56 6 70M42 56l8 14M10 66h36" stroke="currentColor" stroke-width="4" fill="none"/></svg>';
   function ticket(open) {
@@ -345,7 +349,7 @@
         <button type="button" class="tk-readall">${I18N.ui("readAll")}</button>
         ${projects.length ? `<p class="tk-stops-h">${I18N.ui("projects")}</p><ul class="tk-text">${projects.map(x => `<li>${I18N.t(x)}</li>`).join("")}</ul>` : ""}
         <p class="tk-stops-h">${I18N.ui("stops")} ${l.letter} · ${l.stations.length} ${I18N.ui("skills")}</p>
-        <ol class="tk-stops">${l.stations.map(s => `<li>${CVData.skillName(s)}</li>`).join("")}</ol>
+        <ol class="tk-stops">${l.stations.map(s => `<li>${hyphenate(CVData.skillName(s))}</li>`).join("")}</ol>
       </div>`;
     el.classList.toggle("is-open", open ?? wasOpen);
     el.querySelector(".tk-main").onclick = () => el.classList.toggle("is-open");

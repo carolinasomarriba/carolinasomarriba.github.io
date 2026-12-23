@@ -70,8 +70,15 @@
 
 @media (max-width: 980px) { .city { grid-template-columns: 1fr; } .city-side { order: 2; } }
 
-/* phone: the map keeps a readable size and scrolls sideways */
-@media (max-width: 760px) { .city-map { overflow-x: auto; } .metro { min-width: 760px; } }
+/* phone: the whole map fits in the width of the screen (pinch to zoom in) */
+@media (max-width: 760px) { .city { grid-template-columns: minmax(0, 1fr); } }
+/* phone: narrower coloured stub, more room for the texts of the ticket */
+@media (max-width: 480px) {
+  .ticket { grid-template-columns: minmax(0, 1fr) 44px; }
+  .tk-main { padding-right: 12px; }
+  .ticket.is-open .tk-more { padding-right: 12px; }
+  .tk-stops { column-gap: 10px; } .tk-stops li { padding-left: 20px; font-size: 13.5px; }
+}
 
 /* timeline open: the map shrinks to stay above it (92px = what is above the map; 400px = never smaller) */
 @media (min-width: 761px) { .tl-open .metro { max-height: max(400px, calc(100vh - var(--tl-h) - 92px)); } }

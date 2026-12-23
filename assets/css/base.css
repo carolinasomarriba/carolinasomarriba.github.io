@@ -154,4 +154,9 @@ html { overflow-y: auto; }                                         /* lets <body
   .zoomscale a small { font-size: 10px; }
   .zs-link { flex: 1; width: auto; min-width: 6px; }
   .tl-body { max-height: 70vh; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }   /* the phone must not enlarge the texts by itself */
+  body { overflow-x: clip; }                                          /* the page is never wider than the screen */
+}
+@media (max-width: 359px) {   /* very narrow phone: smaller top buttons */
+  .zoomscale a { padding: 7px 5px; font-size: 10px; } .zoomscale a small { font-size: 9px; }
 }

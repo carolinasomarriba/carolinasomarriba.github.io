@@ -92,3 +92,5 @@
   .world { grid-template-columns: 1fr; }
   .europe { width: 86%; }
 }
+@media (max-width: 760px) { .world { grid-template-columns: minmax(0, 1fr); } }   /* phone: never wider than the screen */
+@media (max-width: 359px) { .world-side { padding-left: 14px; padding-right: 14px; } .board td { padding: 5px 5px; } }

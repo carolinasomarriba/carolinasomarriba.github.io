@@ -77,3 +77,6 @@
 @media (max-width: 560px) {   /* phone: smaller labels, so the drawing stays visible */
   .anim-label { left: 6px; right: 6px; top: 5px; font-size: 9px; } .anim-label span { padding: 1px 4px; }
 }
+@media (max-width: 460px) {   /* phone: the name shrinks so that the photo square still fits */
+  .home-name { font-size: 9.8vw; white-space: nowrap; } .home-id { gap: 14px; }
+}

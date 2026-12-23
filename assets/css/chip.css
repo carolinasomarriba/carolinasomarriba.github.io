@@ -93,5 +93,5 @@
   .tl-open .sheet { max-height: max(260px, calc(100vh - var(--tl-h) - 100px)); }
 }
 
-/* phone: the board keeps a readable size and scrolls sideways */
-@media (max-width: 760px) { .chip-main { overflow-x: auto; } .board { min-width: 760px; } }
+/* phone: the whole board fits in the width of the screen (pinch to zoom in) */
+@media (max-width: 760px) { .chip { grid-template-columns: minmax(0, 1fr); } .board { max-height: none; } }
