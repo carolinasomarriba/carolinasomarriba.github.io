@@ -2,7 +2,7 @@
    world.js — INTERNATIONAL PAGE
    =============================================================================
    1. title()      split-flap title from CV.worldTitle
-   2. drawMap()    world map (SVG) with 3 combinable layers:
+   2. drawMap()    world map (SVG) with 3 filters, one at a time:
                      nat    → my countries filled with their flag      (CV.nationalities)
                      lang   → one colour per language, stripes if 2+, lighter if not official (CV.languages + countries.js)
                      cities → dots, route, Europe frame                (CV.cities)
@@ -10,7 +10,8 @@
    4. side()       airport board of cities + legends
       flapWave()   the board's letters flip over from time to time, like an old split-flap board
    5. motion()     a plane along the route from time to time, a boat across the Atlantic
-   6. selection    click a city/row → Selection (timeline lights up); the reverse too
+   6. filters      one at a time; they change by themselves every AUTO_EVERY ms until a button is clicked
+   7. selection    click a city/row → Selection (timeline lights up); the reverse too
    ============================================================================= */
 (function () {
   const ROOT = Shell.root;
@@ -20,7 +21,8 @@
   const USED_STRENGTH = 0.45;       // 1 = same as official, 0 = white
   const lighter = hex => "rgb(" + [1, 3, 5].map(p => Math.round(parseInt(hex.substr(p, 2), 16) * USED_STRENGTH + 255 * (1 - USED_STRENGTH))).join(",") + ")";
   const lightOf = lang => lang.light || lighter(lang.color);   // "light" in cv-data.js wins
-  const layers = { nat: false, lang: true, cities: true };     // default state of the 3 buttons
+  const layers = { nat: true, lang: false, cities: false };    // the filter shown first; only one is true at a time
+  const AUTO_EVERY = 5000;                                     // ms between two filters, until the visitor clicks one
   const EU_BOUNDS = [[-11, 35.5], [19, 57.5]];                 // [lon,lat] corners of the Europe frame
 
   // ANDORRA SETTINGS (Europe zoom): outline [lon,lat] from Natural Earth, 1 = real size
@@ -102,18 +104,26 @@
     return null;                                 // → default land colour from CSS
   }
 
+  // flag on the mainland and Corsica only, not on overseas France: [west, south, east, north]
+  const FLAG_ONLY_IN = { "250": [-6, 41, 10, 52] };
+  const flagged = (id, shape) => {
+    const b = FLAG_ONLY_IN[id]; if (!b) return true;
+    const [x, y] = d3.geoCentroid(shape);
+    return x > b[0] && x < b[2] && y > b[1] && y < b[3];
+  };
+
   function drawCountries(svg, path, prefix) {
     const g = el("g", { class: "countries" }, svg);
     geo.forEach(f => {
       const id = idOf(f), fill = fillOf(id, prefix), flag = layers.nat && NAT[id];
-      // a flag is stretched over the shape it fills: one shape per piece of land, so that overseas
-      // territories (Guiana, Hawaii, Alaska…) get their own flag instead of pulling the main one out of place
+      // a flag is stretched over the shape it fills: one shape per piece of land, so that distant
+      // parts (Hawaii, Alaska…) get their own flag instead of pulling the main one out of place
       const shapes = flag && f.geometry.type === "MultiPolygon"
         ? f.geometry.coordinates.map(c => ({ type: "Polygon", coordinates: c })) : [f];
       shapes.forEach(s => {
         const d = path(s); if (!d) return;
         const p = el("path", { d, class: "land", "data-country": id }, g);
-        if (fill) p.style.fill = fill;
+        if (fill && (!flag || flagged(id, s))) p.style.fill = fill;
       });
     });
   }
@@ -296,7 +306,29 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------------------------------------------------------------- 6 · selection */
+  /* ---------------------------------------------------------------- 6 · filters */
+  let auto = null;                                       // the timer, until a button is clicked
+  function show(layer) {
+    Object.keys(layers).forEach(k => layers[k] = k === layer);
+    document.querySelectorAll(".layer").forEach(b => b.setAttribute("aria-pressed", layers[b.dataset.layer]));
+    document.querySelector(".world").dataset.layer = layer;   // help text, and right column on a phone (world.css)
+    drawMap(); if (!europe.hidden) drawEurope();
+    Shell.fit();
+  }
+  function autoFilters() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    auto = setInterval(() => {
+      if (document.hidden || !europe.hidden || Selection.get()) return;      // someone is looking at a city or at Europe: wait
+      const all = Object.keys(layers);
+      show(all[(all.findIndex(k => layers[k]) + 1) % all.length]);
+    }, AUTO_EVERY);
+  }
+  document.querySelectorAll(".layer").forEach(b => b.addEventListener("click", () => {
+    clearInterval(auto); auto = null;
+    show(b.dataset.layer);
+  }));
+
+  /* ---------------------------------------------------------------- 7 · selection */
   function paint(sel = Selection.get()) {
     document.querySelectorAll(".city").forEach(m => {
       const stays = CVData.staysNamed(m.dataset.city).map(c => c.id);
@@ -305,20 +337,15 @@
     });
     Selection.paint(document.getElementById("board"));
   }
-  Selection.on(paint);
+  Selection.on(sel => {
+    if (sel && sel.source === "city" && auto && !layers.cities) show("cities");   // city clicked in the board: show it on the map
+    paint(sel);
+  });
   document.getElementById("screen").addEventListener("click", e => { if (!e.target.closest(".city, .europe, .eu-frame")) Selection.clear(); });
-
-  /* layer buttons */
-  document.querySelectorAll(".layer").forEach(b => b.addEventListener("click", () => {
-    layers[b.dataset.layer] = !layers[b.dataset.layer];
-    b.setAttribute("aria-pressed", layers[b.dataset.layer]);
-    drawMap(); if (!europe.hidden) drawEurope();
-  }));
 
   /* ---------------------------------------------------------------- boot */
   function init() {
-    document.querySelectorAll(".layer").forEach(b => b.setAttribute("aria-pressed", layers[b.dataset.layer]));
-    title(); drawMap(); side(); flapBoard(); motion();
+    title(); side(); show(Object.keys(layers).find(k => layers[k])); flapBoard(); motion(); autoFilters();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
   I18N.onChange(() => { title(); side(); drawMap(); if (!europe.hidden) drawEurope(); });

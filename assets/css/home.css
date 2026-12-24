@@ -92,3 +92,11 @@
   /* the photo has its own column, so the name can never push it out of the screen; 6px = its outer frame */
   .home-id { --photo: clamp(72px, 22vw, 100px); display: grid; grid-template-columns: minmax(0, 1fr) var(--photo); gap: 12px; padding-right: 6px; }
 }
+
+/* ---- one screen (base.css): the text is made smaller if needed (data-fit, shell.js), the animation takes the room that is left */
+@media (min-height: 500px) and (min-width: 901px) {
+  .page-home .home { grid-template-rows: minmax(0, 1fr); padding-top: 16px; padding-bottom: 8px; }
+  .home-text { min-height: 0; max-height: 100%; }
+  .home-anim { container-type: size; height: 100%; justify-content: center; }
+  .anim-box { width: min(100cqw, 640px, 100cqh * 4 / 3); }
+}

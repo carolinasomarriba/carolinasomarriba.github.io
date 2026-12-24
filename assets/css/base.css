@@ -10,7 +10,7 @@
      --f-head --f-body --f-mono                    fonts
 
    Sections: 1 reset · 2 top bar · 3 timeline drawer · 4 timeline drawing · 5 page transitions
-             6 shared bits (buttons, chips, focus) · 7 phone
+             6 shared bits (buttons, chips, focus) · 7 one screen (no scroll) · 8 phone
    ============================================================================= */
 
 /* ---------------------------------------------------------------- 1 · reset */
@@ -84,6 +84,14 @@ img, svg { display: block; max-width: 100%; }
 /* timeline open: the page can scroll until its last line is above the drawer (--tl-h: shell.js) */
 body.tl-open { padding-bottom: var(--tl-h, 0px); }
 
+/* legend: the two colours of the lines, top left */
+.tl-body { position: relative; }
+.tl-key { list-style: none; margin: 0; padding: 0; font-family: var(--f-mono); font-size: 12px; line-height: 1.5; }
+.tl-key li::before { content: ""; display: inline-block; width: 20px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--key); }
+.tl-key-study { --key: var(--tl-study); } .tl-key-job { --key: var(--tl-job); }
+@media (min-width: 761px) { .tl-key { position: absolute; top: 10px; left: clamp(14px, 2vw, 24px); } }   /* above the school years, where nothing is drawn */
+@media (max-width: 760px) { .tl-key { display: flex; gap: 20px; padding: 8px 6px 4px; } .tl-key[hidden] { display: none; } }
+
 /* ---------------------------------------------------------------- 4 · timeline drawing */
 .tl-canvas { font-family: var(--f-body); }
 .tl-svg { display: block; overflow: visible; }
@@ -151,7 +159,25 @@ html { overflow-y: auto; }                                         /* lets <body
 .kicker { font-family: var(--f-mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
 .page { padding: 24px clamp(16px, 3vw, 40px) 40px; }
 
-/* ---------------------------------------------------------------- 7 · phone */
+/* "Read all": the text is cut after 5 lines; the button sits right under it, on the right */
+.readall.is-short .readall-text { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.readall.is-short .readall-rest { display: none; }
+.readall .readall-text { margin-bottom: 0; }
+.readall-btn { display: block; margin: 2px 0 0 auto; font-weight: 700; }
+.readall-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------------------------------------------------------- 7 · one screen
+   RULE · on a computer no page scrolls: <main> is exactly as high as the window without the top bar (--bar-h: shell.js)
+   and the timeline button (56px). Each page's css says which part takes the room that is left.
+   Phones, narrow windows (900 px or less) and windows less than 500 px high: normal page that scrolls. */
+@media (min-height: 500px) and (min-width: 901px) {
+  body > main { --foot: 56px; height: calc(100vh - var(--bar-h, 64px) - var(--foot)); height: calc(100dvh - var(--bar-h, 64px) - var(--foot)); }
+  body.tl-open { padding-bottom: 56px; }                          /* the open timeline covers the bottom of the page… */
+}
+@media (min-height: 500px) and (min-width: 901px) {               /* …and on a computer the map shrinks to stay above it */
+  body.tl-open:not(.page-home) > main { --foot: max(56px, var(--tl-h, 0px)); min-height: 330px; }
+}
+/* ---------------------------------------------------------------- 8 · phone */
 @media (max-width: 760px) {
   .topbar { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
   .zoomscale { order: 3; width: 100%; justify-content: space-between; }

@@ -345,16 +345,21 @@
       </div>
       <div class="tk-stub"><span>${I18N.ui("admit")}</span><div class="tk-bars"></div></div>
       <div class="tk-more">
-        <p class="tk-text is-short">${CVData.textOf(it, "city")}</p>
-        <button type="button" class="tk-readall">${I18N.ui("readAll")}</button>
-        ${projects.length ? `<p class="tk-stops-h">${I18N.ui("projects")}</p><ul class="tk-text">${projects.map(x => `<li>${I18N.t(x)}</li>`).join("")}</ul>` : ""}
+        <div class="readall is-short">
+          <p class="tk-text readall-text">${CVData.textOf(it, "city")}</p>
+          ${projects.length ? `<div class="readall-rest"><p class="tk-stops-h">${I18N.ui("projects")}</p><ul class="tk-text">${projects.map(x => `<li>${I18N.t(x)}</li>`).join("")}</ul></div>` : ""}
+          <button type="button" class="readall-btn" aria-expanded="false">${I18N.ui("readAll")}</button>
+        </div>
         <p class="tk-stops-h">${I18N.ui("stops")} ${l.letter} · ${l.stations.length} ${I18N.ui("skills")}</p>
         <ol class="tk-stops">${l.stations.map(s => `<li>${hyphenate(CVData.skillName(s))}</li>`).join("")}</ol>
       </div>`;
     el.classList.toggle("is-open", open ?? wasOpen);
-    el.querySelector(".tk-main").onclick = () => el.classList.toggle("is-open");
-    el.querySelector(".tk-stub").onclick = () => el.classList.toggle("is-open");
-    el.querySelector(".tk-readall").onclick = e => { e.stopPropagation(); el.querySelector("p.tk-text").classList.toggle("is-short"); };
+    const unfold = () => {
+      const on = el.classList.toggle("is-open");
+      on ? Shell.reading(true) : setTimeout(() => Shell.reading(el.classList.contains("is-open")), 380);   // 380 ms: once it is folded (city.css)
+    };
+    el.querySelector(".tk-main").onclick = el.querySelector(".tk-stub").onclick = unfold;
+    Shell.readAll(el);
     document.getElementById("kickerSel").textContent = Selection.get() ? ` · ${l.letter} · ${I18N.ui("lineSelected")}` : "";
   }
 

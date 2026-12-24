@@ -14,22 +14,22 @@
 <link rel="expect" href="#page-ready" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/base.css?v=9">
-<link rel="stylesheet" href="../assets/css/world.css?v=9">
+<link rel="stylesheet" href="../assets/css/base.css?v=10">
+<link rel="stylesheet" href="../assets/css/world.css?v=10">
 </head>
 <body data-page="world" data-root="../" class="page-world">
 
 <main class="world">
-  <!-- LEFT (yellow): title, layer switches, map screen -->
+  <!-- LEFT (yellow): title, filters (one at a time), map screen -->
   <section class="world-main">
     <p class="kicker" data-i18n="intlKicker"></p>
     <h1 class="flap" id="flap" aria-label=""></h1>
 
-    <p class="layers-h" id="layersTitle" data-i18n="filters"></p>
     <div class="layers" role="group" aria-labelledby="layersTitle">
+      <span class="layers-h" id="layersTitle" data-i18n="filters"></span>
       <button type="button" class="layer" data-layer="nat"    aria-pressed="false"><span class="dot"></span><span data-i18n="layNat"></span></button>
-      <button type="button" class="layer" data-layer="lang"   aria-pressed="true"><span class="dot"></span><span data-i18n="layLang"></span></button>
-      <button type="button" class="layer" data-layer="cities" aria-pressed="true"><span class="dot"></span><span data-i18n="layCities"></span></button>
+      <button type="button" class="layer" data-layer="lang"   aria-pressed="false"><span class="dot"></span><span data-i18n="layLang"></span></button>
+      <button type="button" class="layer" data-layer="cities" aria-pressed="false"><span class="dot"></span><span data-i18n="layCities"></span></button>
     </div>
 
     <div class="screen" id="screen">
@@ -40,19 +40,28 @@
         <svg id="mapEU" class="map" viewBox="0 0 400 380" role="img" data-i18n-aria="europe"></svg>
       </div>
     </div>
-    <p class="map-help" data-i18n="mapHelp"></p>
+    <div class="map-help"><!-- only the text of the current filter is visible; none for the nationalities -->
+      <p data-for="lang" data-i18n="mapHelpLang"></p>
+      <p data-for="cities" data-i18n="mapHelpCities"></p>
+    </div>
   </section>
 
   <!-- RIGHT (black): airport board + legends -->
-  <aside class="world-side">
+  <aside class="world-side" data-fit>
+    <section data-for="cities">
     <h2 class="side-h" data-i18n="citiesLived"></h2>
     <table class="board" id="board"><tbody></tbody></table>
+    </section>
 
+    <section data-for="lang">
     <h2 class="side-h" data-i18n="languages"></h2>
     <ul class="legend" id="langLegend"></ul>
+    </section>
 
+    <section data-for="nat">
     <h2 class="side-h" data-i18n="nationalities"></h2>
     <ul class="legend legend-flags" id="natLegend"></ul>
+    </section>
   </aside>
 </main>
 
@@ -60,15 +69,15 @@
 <script src="../assets/vendor/d3-geo.min.js"></script>
 <script src="../assets/vendor/topojson-client.min.js"></script>
 <script src="../assets/vendor/world-topology.js"></script>
-<script src="../assets/data/cv-data.js?v=9"></script>
-<script src="../assets/data/countries.js?v=9"></script>
-<script src="../assets/js/core/i18n.js?v=9"></script>
-<script src="../assets/js/core/dates.js?v=9"></script>
-<script src="../assets/js/core/selection.js?v=9"></script>
-<script src="../assets/js/core/cv.js?v=9"></script>
-<script src="../assets/js/core/timeline.js?v=9"></script>
-<script src="../assets/js/core/shell.js?v=9"></script>
-<script src="../assets/js/pages/world.js?v=9"></script>
+<script src="../assets/data/cv-data.js?v=10"></script>
+<script src="../assets/data/countries.js?v=10"></script>
+<script src="../assets/js/core/i18n.js?v=10"></script>
+<script src="../assets/js/core/dates.js?v=10"></script>
+<script src="../assets/js/core/selection.js?v=10"></script>
+<script src="../assets/js/core/cv.js?v=10"></script>
+<script src="../assets/js/core/timeline.js?v=10"></script>
+<script src="../assets/js/core/shell.js?v=10"></script>
+<script src="../assets/js/pages/world.js?v=10"></script>
 <div id="page-ready" hidden></div><!-- keep it last, see the top of the file -->
 </body>
 </html>

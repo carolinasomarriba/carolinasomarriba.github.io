@@ -55,6 +55,8 @@ Load order in every page (keep it): data → core (i18n, dates, selection, cv) �
 | translate a text | write it as `{ en: "…", es: "…", fr: "…", ca: "…" }` (a missing language falls back to `en`). Skills: `CV.skillNames`; cities: `names` |
 | change a button word | `i18n.js` → `UI` |
 | choose the timeline | `cv-data.js` → `timeline.layout`: `"arcs"`, `"lanes"` or `"storyline"` |
+| change the text under the map | `i18n.js` → `mapHelpLang`, `mapHelpCities` |
+| change the rhythm of the map filters | `world.js` → `AUTO_EVERY` |
 | compress more / less the school years | `timeline.compressBefore` and `timeline.compressFactor` |
 | hide something from the timeline | `cv.js` → `studies()` / `jobs()` / `cities()` (e.g. add a `.filter(...)`) |
 | change the timeline geometry | `timeline.js` → `SIZE` at the top |
@@ -75,7 +77,7 @@ git commit -m "what changed"
 git push
 ```
 
-After changing a `.css` or `.js` file, also raise the version number `?v=9` in the four `index.html` (`?v=10`, …; one
+After changing a `.css` or `.js` file, also raise the version number `?v=10` in the four `index.html` (`?v=11`, …; one
 search-and-replace): phones and browsers then take the new files at once instead of the ones they kept.
 
 All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub to serve the files as they are.
@@ -85,4 +87,5 @@ All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub 
 - Fonts come from Google Fonts; without internet the pages fall back to system fonts.
 - Page transitions (zoom in / zoom out) use the browser's View Transitions; browsers without
   them get a simpler version (`shell.js`). Going back to the home page has no effect, on purpose. With "reduce motion" on, every animation becomes a short fade or stops.
+- On a computer no page scrolls: the maps take the room that is left and the text columns (`data-fit`) shrink (`base.css` → "one screen", `shell.js` → `FIT_MIN`). Exceptions: a text opened with "Read all", and windows less than 500 px high. Phones and narrow windows (900 px or less) scroll.
 - Keyboard: every clickable item is reachable with Tab and activates with Enter; Esc clears the selection.
