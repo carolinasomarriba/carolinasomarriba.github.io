@@ -87,5 +87,5 @@ All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub 
 - Fonts come from Google Fonts; without internet the pages fall back to system fonts.
 - Page transitions (zoom in / zoom out) use the browser's View Transitions; browsers without
   them get a simpler version (`shell.js`). Going back to the home page has no effect, on purpose. With "reduce motion" on, every animation becomes a short fade or stops.
-- No page scrolls: the maps take the room that is left and the text columns (`data-fit`) shrink (`base.css` → "one screen", `shell.js` → `FIT_MIN`). Exceptions: a text opened with "Read all", and windows less than 500 px high.
+- On a computer no page scrolls: the maps take the room that is left and the text columns (`data-fit`) shrink (`base.css` → "one screen", `shell.js` → `FIT_MIN`). Exceptions: a text opened with "Read all", and windows less than 500 px high. Phones and narrow windows (900 px or less) scroll.
 - Keyboard: every clickable item is reachable with Tab and activates with Enter; Esc clears the selection.

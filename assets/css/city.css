@@ -81,32 +81,11 @@
 }
 
 /* ---- one screen: the map takes the height that is left (base.css; the ticket column: data-fit, shell.js) */
-@media (min-height: 500px) {
+@media (min-height: 500px) and (min-width: 901px) {
   .city { grid-template-rows: minmax(0, 1fr); padding-top: 20px; padding-bottom: 6px; }
   .city-map { display: flex; flex-direction: column; min-height: 0; }
   .metro { flex: 1 1 0; min-height: 0; }
   .metro-legend { margin-top: 8px; gap: 2px 8px; } .metro-legend button { padding: 5px 8px; }
   .city-side { min-height: 0; max-height: 100%; overflow: hidden auto; scrollbar-width: thin; margin: 0 -14px; padding: 0 14px; }   /* 14px: room for the shadow of the ticket */
   .city-hint { margin-bottom: 0; }
-}
-@media (min-height: 500px) and (max-width: 900px) {
-  .city { grid-template-rows: auto minmax(0, 1fr); gap: 10px; padding-top: 12px; }
-  .metro { flex: none; height: min(63.6vw, 36vh); }                /* 63.6 = proportions of the map (560 / 880) */
-  .metro-legend { grid-template-columns: 1fr 1fr; }
-  .metro-legend button { grid-template-columns: 22px 1fr; gap: 8px; padding: 2px 4px; }
-  .metro-legend .pill { width: 22px; height: 22px; font-size: 11px; }
-  .metro-legend b { font-size: 12px; line-height: 1.1; }
-  .city-title { font-size: 22px; margin-bottom: 10px; } .page-city .kicker { margin-bottom: 4px; font-size: 11px; }
-  .city-hint { margin-top: 10px; }
-  .is-reading .city { grid-template-rows: auto auto; } .is-reading .city-side { max-height: none; overflow: visible; }
-}
-/* short phone screen */
-@media (min-height: 500px) and (max-height: 760px) and (max-width: 560px) {
-  .city { padding-top: 8px; gap: 6px; }
-  .metro { height: 27vh; } .metro-legend { margin-top: 4px; } .metro-legend b { font-size: 11px; }
-  .page-city .kicker, .city-hint { display: none; } .city-title { font-size: 18px; margin-bottom: 8px; }
-  .tk-main { padding-top: 12px; padding-bottom: 10px; }
-}
-@media (min-height: 500px) and (max-height: 760px) and (max-width: 560px) {
-  .tk-bars { display: none; } .tk-pict { height: 56px; }          /* the bar code made the ticket taller than its text */
 }

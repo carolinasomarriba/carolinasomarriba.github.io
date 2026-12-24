@@ -167,21 +167,16 @@ html { overflow-y: auto; }                                         /* lets <body
 .readall-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------------------------------------------------------------- 7 · one screen
-   RULE · no page scrolls: <main> is exactly as high as the window without the top bar (--bar-h: shell.js)
+   RULE · on a computer no page scrolls: <main> is exactly as high as the window without the top bar (--bar-h: shell.js)
    and the timeline button (56px). Each page's css says which part takes the room that is left.
-   Less than 500 px high (phone held sideways): normal page that scrolls. */
-@media (min-height: 500px) {
+   Phones, narrow windows (900 px or less) and windows less than 500 px high: normal page that scrolls. */
+@media (min-height: 500px) and (min-width: 901px) {
   body > main { --foot: 56px; height: calc(100vh - var(--bar-h, 64px) - var(--foot)); height: calc(100dvh - var(--bar-h, 64px) - var(--foot)); }
   body.tl-open { padding-bottom: 56px; }                          /* the open timeline covers the bottom of the page… */
 }
 @media (min-height: 500px) and (min-width: 901px) {               /* …and on a computer the map shrinks to stay above it */
   body.tl-open:not(.page-home) > main { --foot: max(56px, var(--tl-h, 0px)); min-height: 330px; }
 }
-@media (min-height: 500px) and (max-width: 900px) {               /* a text opened on a phone: the page scrolls */
-  body.is-reading > main { height: auto; }
-  body.is-reading.tl-open { padding-bottom: var(--tl-h, 0px); }
-}
-
 /* ---------------------------------------------------------------- 8 · phone */
 @media (max-width: 760px) {
   .topbar { height: auto; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }

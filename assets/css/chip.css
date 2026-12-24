@@ -84,7 +84,7 @@
 
 @media (max-width: 900px) {
   .chip { grid-template-columns: 1fr; }
-  .sheet { position: static; margin-top: 0; }
+  .sheet { position: static; margin-top: 0; max-height: none; }
   .titleblock { position: static; margin: 0 16px 70px; width: max-content; }
 }
 @media (prefers-reduced-motion: reduce) { .board .flow, .board .trace-flow { animation: none; } }
@@ -93,22 +93,9 @@
 @media (max-width: 900px) { .chip { grid-template-columns: minmax(0, 1fr); } .board { max-height: none; } }
 
 /* ---- one screen: the board takes the height that is left (base.css; the datasheet: data-fit, shell.js) */
-@media (min-height: 500px) {
+@media (min-height: 500px) and (min-width: 901px) {
   .chip { grid-template-rows: minmax(0, 1fr); padding-top: 20px; padding-bottom: 6px; }
   .chip-main { display: flex; flex-direction: column; min-height: 0; }
   .board { flex: 1 1 0; min-height: 0; max-height: none; }
   .sheet { position: static; margin-top: 0; max-height: 100%; scrollbar-width: thin; }
-}
-@media (min-height: 500px) and (max-width: 900px) {
-  .chip { grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding-top: 12px; }
-  .chip-title { font-size: clamp(18px, 5.4vw, 30px); line-height: 1.2; } .page-chip .kicker { font-size: 11px; letter-spacing: .1em; margin-bottom: 4px; }
-  .board { flex: none; height: min(64vw, 40vh); }
-  .titleblock { display: none; }
-  .is-reading .chip { grid-template-rows: auto auto; } .is-reading .sheet { max-height: none; }
-}
-/* short phone screen */
-@media (min-height: 500px) and (max-height: 760px) and (max-width: 560px) {
-  .chip { padding-top: 8px; gap: 8px; } .chip-main .kicker { display: none; }
-  .board { height: 30vh; }
-  .sheet section { padding: 10px 14px; } .readall.is-short .readall-text { -webkit-line-clamp: 3; }
 }

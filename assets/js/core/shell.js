@@ -96,11 +96,12 @@ window.Shell = (function () {
   }
 
   /* ---------------------------------------------------------------- the page fits the screen
-     RULE · no page scrolls (base.css, "one screen"): the maps take the room that is left, and the text
+     RULE · on a computer no page scrolls (base.css, "one screen"): the maps take the room that is left, and the text
      columns marked data-fit in the HTML are made smaller until everything is visible, never below FIT_MIN.
-     Two exceptions: a text opened with "Read all" (reading(true)) and a window less than 500 px high. */
+     Two exceptions: a text opened with "Read all" (reading(true)) and a window less than 500 px high.
+     Phones and narrow windows (900 px or less) scroll normally. */
   const FIT_MIN = 0.56;
-  const oneScreen = matchMedia("(min-height: 500px)");          // same height as in the css files
+  const oneScreen = matchMedia("(min-height: 500px) and (min-width: 901px)");          // same height as in the css files
   function fitNow() {
     document.querySelectorAll("[data-fit]").forEach(el => {
       const open = body.classList.contains("tl-open");

@@ -376,7 +376,7 @@
         <button type="button" class="readall-btn" aria-expanded="false">${I18N.ui("readAll")}</button></section>
       <section><p class="sh-k">${I18N.ui("skills")} · ${p.skills.length} ${I18N.ui("pins")}</p><div class="sh-tags">${p.skills.map(s => `<span>${s}</span>`).join("")}</div></section>`;
     box.querySelector(".sh-close").onclick = () => Selection.clear();
-    Shell.readAll(box, Shell.reading);                            // opened: the page (phone) or the sheet (computer) may scroll
+    Shell.readAll(box, Shell.reading);                            // opened: the sheet may scroll
   }
 
   /* ---------------------------------------------------------------- 4 · selection */

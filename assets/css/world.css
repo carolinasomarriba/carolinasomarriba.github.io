@@ -95,11 +95,11 @@
   .world { grid-template-columns: 1fr; }
   .europe { width: 86%; }
 }
-@media (max-width: 760px) { .world { grid-template-columns: minmax(0, 1fr); } }   /* phone: never wider than the screen */
+@media (max-width: 760px) { .world { grid-template-columns: minmax(0, 1fr); } .layers-h { width: 100%; } }   /* phone: never wider than the screen */
 @media (max-width: 359px) { .world-side { padding-left: 14px; padding-right: 14px; } .board td { padding: 5px 5px; } }
 
 /* ---- one screen: the map takes the height that is left (base.css; the right column: data-fit, shell.js) */
-@media (min-height: 500px) {
+@media (min-height: 500px) and (min-width: 901px) {
   .world { grid-template-rows: minmax(0, 1fr); min-height: 0; }
   .world-main { display: flex; flex-direction: column; min-height: 0; padding-top: 18px; padding-bottom: 6px; }
   .flap { margin-bottom: 12px; }
@@ -108,32 +108,3 @@
   .europe { top: 3%; width: min(420px, 70%, (94cqh - 56px) * 1.05); }      /* 56 = its title bar and frame, 1.05 = 400 / 380 */
   .world-side { min-height: 0; padding-top: 18px; padding-bottom: 14px; overflow: hidden auto; scrollbar-width: thin; }
 }
-/* phone: under the map, only what goes with the current filter */
-@media (min-height: 500px) and (max-width: 900px) {
-  .world { grid-template-rows: auto minmax(0, 1fr); }
-  .world-main { padding-top: 12px; padding-bottom: 12px; }
-  .page-world .kicker { font-size: 11px; margin-bottom: 6px; }
-  .flap { font-size: clamp(13px, 3.9vw, 24px); }
-  .layers { flex-wrap: nowrap; gap: 6px; } .layers-h { display: none; }
-  .layer { padding: 7px 8px; gap: 6px; font-size: 11px; letter-spacing: 0; line-height: 1.15; text-align: left; }
-  .layer .dot { width: 8px; height: 8px; flex: none; }
-  .screen { flex: none; height: min(54vw, 36vh); }
-  .europe { width: min(420px, 86%, (94cqh - 40px) * 1.05); } .europe-head { padding: 2px 4px 2px 10px; }
-  .map-help { font-size: 11px; line-height: 1.4; margin-top: 8px; }
-  .map-help p { display: none; }
-  .world[data-layer="lang"] .map-help [data-for="lang"], .world[data-layer="cities"] .map-help [data-for="cities"] { display: block; }
-  .world[data-layer="nat"] .map-help { display: none; }
-  .world-side section { display: none; } .world-side section + section { margin-top: 0; }
-  .world[data-layer="nat"] section[data-for="nat"], .world[data-layer="lang"] section[data-for="lang"], .world[data-layer="cities"] section[data-for="cities"] { display: block; }
-}
-/* short phone screen: smaller map, legends on two columns */
-@media (min-height: 500px) and (max-height: 760px) and (max-width: 560px) {
-  .world-main { padding-top: 10px; padding-bottom: 8px; } .world-main .kicker { display: none; }
-  .flap { margin-bottom: 8px; } .layers { margin-bottom: 8px; }
-  .screen { height: 26vh; }
-  .map-help { font-size: 10px; line-height: 1.35; margin-top: 6px; }
-  .world-side { padding-top: 10px; padding-bottom: 8px; } .side-h { margin-bottom: 6px; }
-  .board td { padding: 2px 8px; }
-  #langLegend { grid-template-columns: 1fr 1fr; gap: 2px 18px; } #langLegend .legend-key { margin-top: 0; }
-}
-@media (min-height: 500px) and (max-height: 620px) and (max-width: 560px) { .screen { height: 20vh; } }
