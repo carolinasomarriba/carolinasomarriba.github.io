@@ -359,6 +359,7 @@
   function sheet(sel = Selection.get()) {
     const box = document.getElementById("sheet");
     const p = sel && PARTS.find(x => sel.ids.includes(x.item.id) && (!sel.extra || !sel.extra.item || sel.extra.item === x.item.id));
+    Shell.reading(false);                                         // a new sheet starts with its text cut
     document.getElementById("kickerSel").textContent = p ? ` · ${p.u} ${I18N.t(p.item.short || p.item.name)} ${I18N.ui("selected")}` : "";
     if (!p) {
       box.innerHTML = `<section><p class="sh-k">${I18N.ui("datasheet")}</p><p class="sh-hint">${I18N.ui("chipHint")}</p></section>`;
@@ -370,10 +371,12 @@
         <h2 class="sh-name">${I18N.t(it.name)}</h2><p class="sh-sub">${I18N.t(it.subtitle)}</p></div>
         <button type="button" class="sh-close" aria-label="${I18N.ui("close")}">×</button></section>
       <section class="sh-meta"><span><b>${I18N.ui("year")}:</b> ${Dates.label(it)}</span>${city ? `<span><b>${I18N.ui("location")}:</b> ${CVData.cityName(city)}</span>` : ""}</section>
-      <section><p class="sh-text">${CVData.textOf(it, "chip")}</p></section>
-      ${it.projects && it.projects.length ? `<section><p class="sh-k">${I18N.ui("projects")}</p><ul class="sh-list">${it.projects.map(x => `<li>${I18N.t(x)}</li>`).join("")}</ul></section>` : ""}
+      <section class="readall is-short"><p class="sh-text readall-text">${CVData.textOf(it, "chip")}</p>
+        ${it.projects && it.projects.length ? `<div class="readall-rest"><p class="sh-k">${I18N.ui("projects")}</p><ul class="sh-list">${it.projects.map(x => `<li>${I18N.t(x)}</li>`).join("")}</ul></div>` : ""}
+        <button type="button" class="readall-btn" aria-expanded="false">${I18N.ui("readAll")}</button></section>
       <section><p class="sh-k">${I18N.ui("skills")} · ${p.skills.length} ${I18N.ui("pins")}</p><div class="sh-tags">${p.skills.map(s => `<span>${s}</span>`).join("")}</div></section>`;
     box.querySelector(".sh-close").onclick = () => Selection.clear();
+    Shell.readAll(box, Shell.reading);                            // opened: the page (phone) or the sheet (computer) may scroll
   }
 
   /* ---------------------------------------------------------------- 4 · selection */

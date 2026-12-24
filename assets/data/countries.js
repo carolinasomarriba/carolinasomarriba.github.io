@@ -1,5 +1,5 @@
 /* countries.js — which of MY languages each country uses (World page, "Languages" layer).
-   Two lists, so that the map follows one clear rule (it is written under the map, "mapHelp" in i18n.js):
+   Two lists, so that the map follows one clear rule (it is written under the map, "mapHelpLang" in i18n.js):
      COUNTRY_LANGUAGES       official language, by law or in fact (United Kingdom, Australia…) → full colour
      COUNTRY_LANGUAGES_USED  not official, but common in both administration and education    → lighter tint of the same colour
    A language learnt at school or spoken by a minority does not count. Checked in December 2026.

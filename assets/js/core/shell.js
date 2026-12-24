@@ -56,7 +56,10 @@ window.Shell = (function () {
       <button type="button" class="tl-toggle" aria-expanded="false">
         <span data-i18n="timeline"></span> <span class="tl-arrow" aria-hidden="true">▴</span>
         <span class="tl-status"></span></button>
-      <div class="tl-body"><div class="tl-canvas"></div></div>`;
+      <div class="tl-body">
+        <ul class="tl-key"${CV.timeline.layout === "storyline" ? " hidden" : ""}><!-- the two colours of the lines -->
+          <li class="tl-key-study" data-i18n="studies"></li><li class="tl-key-job" data-i18n="work"></li></ul>
+        <div class="tl-canvas"></div></div>`;
     body.append(drawer);
     toggleBtn = drawer.querySelector(".tl-toggle");
     status = drawer.querySelector(".tl-status");
@@ -90,6 +93,46 @@ window.Shell = (function () {
     toggleBtn.setAttribute("aria-expanded", open);
     if (open) Timeline.render();
     fitPage();
+  }
+
+  /* ---------------------------------------------------------------- the page fits the screen
+     RULE · no page scrolls (base.css, "one screen"): the maps take the room that is left, and the text
+     columns marked data-fit in the HTML are made smaller until everything is visible, never below FIT_MIN.
+     Two exceptions: a text opened with "Read all" (reading(true)) and a window less than 500 px high. */
+  const FIT_MIN = 0.56;
+  const oneScreen = matchMedia("(min-height: 500px)");          // same height as in the css files
+  function fitNow() {
+    document.querySelectorAll("[data-fit]").forEach(el => {
+      const open = body.classList.contains("tl-open");
+      if (open && el.dataset.fit !== "always") return;           // the timeline covers it: keep its size
+      el.style.zoom = 1;
+      if (!oneScreen.matches || body.classList.contains("is-reading")) return;
+      const tooBig = () => el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1;
+      for (let z = 1; tooBig() && z > FIT_MIN; ) { z -= 0.02; el.style.zoom = z.toFixed(2); }
+    });
+  }
+  let fitAsked = 0;
+  function fit() { cancelAnimationFrame(fitAsked); fitAsked = requestAnimationFrame(fitNow); }
+  /** a long text is open (true) or closed again (false): while it is open, scrolling is allowed */
+  function reading(on) { body.classList.toggle("is-reading", on); fit(); }
+  /** "Read all" (ticket and datasheet): shows the whole text and the projects, or cuts them again (base.css, .readall) */
+  function readAll(root, onToggle) {
+    const box = root.querySelector(".readall"), btn = box.querySelector(".readall-btn");
+    btn.onclick = e => {
+      e.stopPropagation();
+      const open = !box.classList.toggle("is-short");
+      btn.textContent = I18N.ui(open ? "readLess" : "readAll");
+      btn.setAttribute("aria-expanded", open);
+      if (onToggle) onToggle(open);
+    };
+  }
+  function watchSize() {
+    const bar = body.querySelector(".topbar");
+    new ResizeObserver(() => { document.documentElement.style.setProperty("--bar-h", bar.offsetHeight + "px"); fit(); }).observe(bar);
+    new ResizeObserver(fit).observe(body.querySelector("main"));
+    addEventListener("resize", fit);
+    document.fonts.ready.then(fit);
+    Selection.on(fit); I18N.onChange(fit);
   }
 
   /* ---------------------------------------------------------------- zoom transitions
@@ -140,8 +183,9 @@ window.Shell = (function () {
     buildTopbar();
     buildTimeline();
     I18N.apply();
+    watchSize();
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", init) : init();
 
-  return { page, root, openTimeline };
+  return { page, root, openTimeline, fit, reading, readAll };
 })();
