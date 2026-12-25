@@ -60,24 +60,22 @@
     </g><text x="320" y="247" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="20">CSPD-01</text>`;
   }
 
-  /* The metro map of the animation: four lines with round bends that meet, run side by side and split again.
-     Big white stations = connections, small dots = stops, letters = where a line starts (as on the City page). */
+  /* The metro map of the animation: three lines with round bends that cross two by two.
+     Rings = connections between two lines, small dots = stops. The connection at 320,240 is the centre of the zoom. */
   function metro() {
-    const LINES = [                                      // letter, colour, corners of the line
-      ["P", "#a371f7", [[130, 62], [130, 370], [190, 430], [400, 430]]],
-      ["M", "#f5b82e", [[240, 62], [320, 142], [320, 350], [400, 430], [530, 430]]],
-      ["B", "#58b8e0", [[50, 330], [229, 330], [310, 249], [470, 249], [560, 339], [600, 339]]],
-      ["G", "#e5484d", [[50, 110], [190, 110], [320, 240], [470, 240], [590, 120]]]
+    const LINES = [                                      // colour, corners of the line
+      ["#6fb7d6", [[60, 400], [230, 400], [450, 180], [585, 180]]],
+      ["#f2b84b", [[410, 58], [410, 80], [320, 170], [320, 435]]],
+      ["#ff6b4a", [[50, 150], [130, 150], [220, 240], [425, 240], [505, 320], [595, 320]]]
     ];
-    const R = 22;                                        // size of the round bends
+    const links = [[320, 240], [320, 310], [390, 240]];
+    const stops = [[90, 150], [175, 195], [465, 280], [550, 320], [130, 400], [260, 370], [530, 180], [365, 125], [320, 385]];
+    const R = 17;                                        // where a round bend starts, in px before the corner
     const toward = (p, q) => { const k = R / Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k].map(v => v.toFixed(1)); };
     const d = pts => "M" + pts[0] + pts.slice(1, -1).map((p, i) => `L${toward(p, pts[i])}Q${p} ${toward(p, pts[i + 2])}`).join("") + "L" + pts[pts.length - 1];
-    const stops = [[130, 220], [260, 430], [320, 160], [320, 335], [470, 430], [530, 430], [530, 180], [590, 120], [535, 314], [600, 339]];
-    const links = [[130, 110, 22, 22], [130, 330, 22, 22], [320, 244, 32, 32], [400, 430, 22, 22], [470, 244, 20, 30]];   // x, y, width, height
-    return LINES.map(([, c, pts]) => `<path class="dr" pathLength="1" d="${d(pts)}" stroke="${c}" stroke-width="8" fill="none"/>`).join("") +
-      `<g fill="#f3e9cf" stroke="#0c4a52" stroke-width="3">${stops.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7"/>`).join("")}</g>` +
-      `<g fill="#f3e9cf" stroke="#0a3c43" stroke-width="4">${links.map(([x, y, w, h]) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${Math.min(w, h) / 2}"/>`).join("")}</g>` +
-      LINES.map(([l, c, [[x, y]]]) => `<circle cx="${x}" cy="${y}" r="14" fill="${c}"/><text x="${x}" y="${y + 5.5}" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-weight="700" font-size="16">${l}</text>`).join("");
+    return LINES.map(([c, pts]) => `<path class="dr" pathLength="1" d="${d(pts)}" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/>`).join("") +
+      `<g fill="#f3e9cf" stroke="#0c4a52" stroke-width="2.5">${stops.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.5"/>`).join("")}</g>` +
+      `<g fill="#0c4a52" stroke="#f3e9cf" stroke-width="4.5">${links.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/>`).join("")}</g>`;
   }
 
   function buildAnim() {
