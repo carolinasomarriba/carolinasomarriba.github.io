@@ -68,7 +68,17 @@
 .metro-legend .is-on button { border-color: var(--accent); background: rgba(226,35,26,.08); }
 .metro-legend .is-dim { opacity: .45; }
 
-@media (max-width: 900px) { .city { grid-template-columns: 1fr; } .city-side { order: 2; } }
+/* phone: title at the top (as on the Chip page), then the map, its legend in small, and the ticket */
+@media (max-width: 900px) {
+  .city { grid-template-columns: 1fr; gap: 0; }
+  .city-side { display: contents; }                                 /* its title and its ticket are placed one by one: order */
+  .city-map { order: 1; } .ticket { order: 2; margin-top: 18px; } .city-hint { order: 3; }
+  .city-title { margin-bottom: 14px; }
+  .metro-legend { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 8px; margin-top: 8px; }
+  .metro-legend button { grid-template-columns: 18px 1fr; gap: 7px; padding: 4px; border-width: 1px; }
+  .metro-legend .pill { width: 18px; height: 18px; font-size: 9px; }
+  .metro-legend b { font-size: 11px; font-weight: 600; }
+}
 
 /* phone: the whole map fits in the width of the screen (pinch to zoom in) */
 @media (max-width: 760px) { .city { grid-template-columns: minmax(0, 1fr); } }
