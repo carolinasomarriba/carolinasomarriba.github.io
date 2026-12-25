@@ -76,7 +76,10 @@
 @media (prefers-reduced-motion: reduce) { .wave { animation: none !important; transform: scale(.4); } .blip { animation: none !important; } .zc, .zp, .l2, .l3 { display: none; } .zw, .l1 { animation: none !important; } }
 
 @media (max-width: 900px) {
-  .home { grid-template-columns: 1fr; }
+  .home { grid-template-columns: 1fr; gap: 0; }
+  /* phone: the animation comes right after the three scales, above the contacts */
+  .home-text { display: contents; }
+  .home-anim { order: 1; margin-bottom: 22px; } .contacts { order: 2; } .ctas { order: 3; }
   .home-id { --photo: clamp(84px, 24vw, 140px); }
   .howto a { grid-template-columns: 22px 1fr; } .howto code { display: none; }
 }

@@ -8,15 +8,22 @@
   --tl-study: #4fe3ff; --tl-job: #f5c542; --tl-soc: #4fe3ff; --tl-tech: #f5c542; --tl-city: #9dbbe3;
   --f-head: "JetBrains Mono", monospace; --f-body: "JetBrains Mono", Consolas, monospace; --f-mono: "JetBrains Mono", Consolas, monospace;
   font-size: 15px;
-  /* blueprint grid over the WHOLE page + cyan halo */
+  /* cyan halo, over the blueprint grid (.page-chip::before) */
+  background:
+    /* the light spot: centred on the CPU by chip.js (--glow-x / --glow-y); size: --glow-w / --glow-h */
+    radial-gradient(ellipse var(--glow-w, 620px) var(--glow-h, 440px) at var(--glow-x, 42%) var(--glow-y, 52%), rgba(79,227,255,.16), transparent 70%);
+}
+/* blueprint grid over the WHOLE page: it stays still while the page scrolls. It is a layer of its own, NOT
+   "background-attachment: fixed": with that, a phone redraws the whole screen at each step of the scroll (slow). */
+html:has(> .page-chip) { background: #0e3266; }                      /* = --bg; keeps the halo in <body>, above the grid */
+.page-chip::before {
+  content: ""; position: fixed; z-index: -1; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh;
+  pointer-events: none; will-change: transform;
   background-color: var(--bg);
   background-image:
-    /* the light spot: centred on the CPU by chip.js (--glow-x / --glow-y); size: --glow-w / --glow-h */
-    radial-gradient(ellipse var(--glow-w, 620px) var(--glow-h, 440px) at var(--glow-x, 42%) var(--glow-y, 52%), rgba(79,227,255,.16), transparent 70%),
     linear-gradient(rgba(157,187,227,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(157,187,227,.16) 1px, transparent 1px),
     linear-gradient(rgba(157,187,227,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(157,187,227,.07) 1px, transparent 1px);
-  background-size: 100% 100%, 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-  background-attachment: scroll, fixed, fixed, fixed, fixed;   /* the spot scrolls with the board */
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
 }
 .page-chip .topbar { background: rgba(14,50,102,.85); backdrop-filter: blur(4px); }
 .page-chip .tl-toggle { background: var(--accent); color: var(--bg); border: 0; }
@@ -32,6 +39,7 @@
 .board .trace { fill: none; stroke: var(--gold); stroke-width: 1.3; opacity: .75; }
 .board .trace-flow { fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-dasharray: 2 10; animation: flow 1.6s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -17; } }
+.board.is-away .flow, .board.is-away .trace-flow { animation-play-state: paused; }   /* scrolled out of sight (chip.js) */
 .board .cpu rect.body { fill: #0b2a57; stroke: #fff; stroke-width: 3; filter: url(#glow); }
 .board .cpu rect.die { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .board .cpu .leg { stroke: var(--gold); stroke-width: 3; }
@@ -84,7 +92,8 @@
 
 @media (max-width: 900px) {
   .chip { grid-template-columns: 1fr; }
-  .sheet { position: static; margin-top: 0; max-height: none; }
+  .sheet { position: static; margin-top: 0; max-height: none;
+           background: rgba(18,56,113,.95); backdrop-filter: none; -webkit-backdrop-filter: none; }   /* phone: same colour without the blur, which slows the scroll down */
   .titleblock { position: static; margin: 0 16px 70px; width: max-content; }
 }
 @media (prefers-reduced-motion: reduce) { .board .flow, .board .trace-flow { animation: none; } }

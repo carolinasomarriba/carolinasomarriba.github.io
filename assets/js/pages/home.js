@@ -40,19 +40,20 @@
 
   /* ---------------------------------------------------------------- 2 · animation */
 
-  /* The chip of the animation: the CPU of the Chip page, with a few blue and yellow wires. Current flows in the blue ones only. */
+  /* The chip of the animation: the CPU of the Chip page, with a few blue and yellow wires, not symmetrical. Current flows in the blue ones only. */
   function chip() {
     const BLUE = "#4fe3ff", GOLD = "#f5c542";
-    const blue = "M245 240H40M395 240H600M320 165V50M320 315V430";
-    const gold = "M245 200H180V110H80M395 200H460V110H560M245 280H180V370H80M395 280H460V370H560" +
-                 "M280 165V110H235M360 165V110H405M280 315V370H235M360 315V370H405";
+    // uneven on purpose: no wire mirrors another one, and none of them cross
+    const blue = "M245 210H150V300H40M395 255H600M350 165V105H465V60M290 315V430";
+    const gold = "M245 185H70V130M290 165V85H160M245 255H190V385H90M245 290H225V420" +
+                 "M395 195H505V135H580M395 225H545M395 290H525V365M345 315V385H440";
     const ends = (list, c) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#0c4a52" stroke="${c}" stroke-width="3"/>`).join("");
     let legs = "";
     for (let i = 0; i < 9; i++) { const a = -60 + i * 15; legs += `M${320 + a} 156v9M${320 + a} 315v9M236 ${240 + a}h9M395 ${240 + a}h9`; }
     return `<g fill="none">
       <path d="${gold}" stroke="${GOLD}" stroke-width="2.5" opacity=".85"/>
       <path d="${blue}" stroke="${BLUE}" stroke-width="12" opacity=".2"/><path d="${blue}" stroke="${BLUE}" stroke-width="4"/><path class="fl" d="${blue}" stroke="#fff" stroke-width="2.5"/>
-      ${ends([[80, 110], [560, 110], [80, 370], [560, 370], [235, 110], [405, 110], [235, 370], [405, 370]], GOLD)}${ends([[40, 240], [600, 240], [320, 50], [320, 430]], BLUE)}
+      ${ends([[70, 130], [160, 85], [90, 385], [225, 420], [580, 135], [545, 225], [525, 365], [440, 385]], GOLD)}${ends([[40, 300], [600, 255], [465, 60], [290, 430]], BLUE)}
       <path d="${legs}" stroke="${GOLD}" stroke-width="4"/>
       <rect x="245" y="165" width="150" height="150" rx="9" fill="#0a3c43" stroke="#fff" stroke-width="4"/>
       <rect x="260" y="180" width="120" height="120" rx="3" stroke="${BLUE}" stroke-width="2"/>
