@@ -315,6 +315,9 @@
   new ResizeObserver(centerGlow).observe(svg);                    // the board shrinks when the timeline opens
   addEventListener("load", centerGlow);                           // again once fonts/images have settled
 
+  // the current stops flowing while the board is out of sight: less work for a phone
+  new IntersectionObserver(es => svg.classList.toggle("is-away", !es[es.length - 1].isIntersecting)).observe(svg);
+
   /** corner points of a drawn path (M, H, V, L) */
   function points(path) {
     const pts = []; let x = 0, y = 0;
