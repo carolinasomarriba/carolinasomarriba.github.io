@@ -92,6 +92,7 @@
 .legend-flags img { width: 24px; height: 16px; object-fit: cover; }
 
 @media (max-width: 900px) {
+  .map-help { display: none; }                                      /* phone: no text under the map */
   .world { grid-template-columns: 1fr; }
   .europe { width: 86%; }
 }

@@ -55,7 +55,7 @@ Load order in every page (keep it): data → core (i18n, dates, selection, cv) �
 | translate a text | write it as `{ en: "…", es: "…", fr: "…", ca: "…" }` (a missing language falls back to `en`). Skills: `CV.skillNames`; cities: `names` |
 | change a button word | `i18n.js` → `UI` |
 | choose the timeline | `cv-data.js` → `timeline.layout`: `"arcs"`, `"lanes"` or `"storyline"` |
-| change the text under the map | `i18n.js` → `mapHelpLang`, `mapHelpCities` |
+| change the text under the map (computer only) | `i18n.js` → `mapHelpLang`, `mapHelpCities` |
 | change the rhythm of the map filters | `world.js` → `AUTO_EVERY` |
 | compress more / less the school years | `timeline.compressBefore` and `timeline.compressFactor` |
 | hide something from the timeline | `cv.js` → `studies()` / `jobs()` / `cities()` (e.g. add a `.filter(...)`) |
@@ -77,7 +77,7 @@ git commit -m "what changed"
 git push
 ```
 
-After changing a `.css` or `.js` file, also raise the version number `?v=10` in the four `index.html` (`?v=11`, …; one
+After changing a `.css` or `.js` file, also raise the version number `?v=11` in the four `index.html` (`?v=12`, …; one
 search-and-replace): phones and browsers then take the new files at once instead of the ones they kept.
 
 All paths are relative, so both kinds of address work. `.nojekyll` tells GitHub to serve the files as they are.
